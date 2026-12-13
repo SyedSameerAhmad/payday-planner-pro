@@ -1,0 +1,507 @@
+transaction_id,user_id,date,type,category,description,amount,currency,payment_method
+TXN00001,U001,2026-09-01,expense,Rent,Monthly rent,1417,USD,bank_transfer
+TXN00002,U001,2026-09-03,expense,Food,Weekly groceries,140,USD,cash
+TXN00003,U001,2026-09-04,expense,Entertainment,Weekend outing,85,USD,bank_transfer
+TXN00004,U001,2026-09-07,expense,Shopping,Personal care items,33,USD,cash
+TXN00005,U001,2026-09-08,expense,Utilities,Mobile bill,30,USD,card
+TXN00006,U001,2026-09-10,expense,Food,Weekly groceries,98,USD,card
+TXN00007,U001,2026-09-10,expense,Utilities,Electricity bill,76,USD,card
+TXN00008,U001,2026-09-12,expense,Utilities,Internet bill,48,USD,card
+TXN00009,U001,2026-09-17,expense,Food,Weekly groceries,124,USD,card
+TXN00010,U001,2026-09-24,expense,Food,Weekly groceries,148,USD,card
+TXN00011,U001,2026-09-25,income,Salary,Monthly salary,4800,USD,bank_transfer
+TXN00012,U001,2026-09-26,expense,Savings,Transfer to savings account,665,USD,bank_transfer
+TXN00013,U001,2026-09-28,expense,Food,Restaurant dinner,32,USD,card
+TXN00014,U001,2026-09-28,expense,Shopping,Clothing,48,USD,bank_transfer
+TXN00015,U001,2026-10-01,expense,Rent,Monthly rent,1446,USD,bank_transfer
+TXN00016,U001,2026-10-04,expense,Food,Weekly groceries,156,USD,card
+TXN00017,U001,2026-10-08,expense,Entertainment,Cinema tickets,31,USD,wallet
+TXN00018,U001,2026-10-08,expense,Shopping,Clothing,120,USD,wallet
+TXN00019,U001,2026-10-09,expense,Food,Weekly groceries,136,USD,card
+TXN00020,U001,2026-10-09,expense,Utilities,Mobile bill,38,USD,card
+TXN00021,U001,2026-10-10,expense,Utilities,Electricity bill,151,USD,card
+TXN00022,U001,2026-10-12,expense,Utilities,Internet bill,74,USD,card
+TXN00023,U001,2026-10-17,expense,Food,Weekly groceries,154,USD,cash
+TXN00024,U001,2026-10-24,expense,Food,Weekly groceries,122,USD,cash
+TXN00025,U001,2026-10-25,income,Salary,Monthly salary,4800,USD,bank_transfer
+TXN00026,U001,2026-10-26,expense,Savings,Transfer to savings account,718,USD,bank_transfer
+TXN00027,U001,2026-10-28,expense,Food,Weekly groceries,74,USD,wallet
+TXN00028,U001,2026-11-01,expense,Rent,Monthly rent,1456,USD,bank_transfer
+TXN00029,U001,2026-11-02,expense,Food,Weekly groceries,173,USD,cash
+TXN00030,U001,2026-11-08,expense,Transport,Fuel,94,USD,card
+TXN00031,U001,2026-11-08,expense,Utilities,Internet bill,77,USD,wallet
+TXN00032,U001,2026-11-10,expense,Food,Weekly groceries,98,USD,cash
+TXN00033,U001,2026-11-10,expense,Transport,Public transport pass,54,USD,bank_transfer
+TXN00034,U001,2026-11-10,expense,Utilities,Electricity bill,195,USD,card
+TXN00035,U001,2026-11-10,expense,Utilities,Mobile bill,25,USD,wallet
+TXN00036,U001,2026-11-17,expense,Food,Weekly groceries,81,USD,card
+TXN00037,U001,2026-11-17,expense,Transport,Ride-hailing trip,27,USD,cash
+TXN00038,U001,2026-11-25,expense,Entertainment,Streaming subscription,16,USD,wallet
+TXN00039,U001,2026-11-25,expense,Food,Weekly groceries,96,USD,cash
+TXN00040,U001,2026-11-25,income,Salary,Monthly salary,4800,USD,bank_transfer
+TXN00041,U001,2026-11-26,expense,Savings,Transfer to savings account,614,USD,bank_transfer
+TXN00042,U002,2026-09-01,expense,Rent,Monthly rent,1612,USD,bank_transfer
+TXN00043,U002,2026-09-04,expense,Food,Weekly groceries,116,USD,card
+TXN00044,U002,2026-09-07,expense,Transport,Fuel,58,USD,cash
+TXN00045,U002,2026-09-08,expense,Shopping,Electronics accessory,156,USD,card
+TXN00046,U002,2026-09-08,expense,Utilities,Internet bill,67,USD,card
+TXN00047,U002,2026-09-08,expense,Utilities,Mobile bill,51,USD,card
+TXN00048,U002,2026-09-12,expense,Food,Weekly groceries,84,USD,cash
+TXN00049,U002,2026-09-12,expense,Utilities,Electricity bill,128,USD,card
+TXN00050,U002,2026-09-13,expense,Food,Weekly groceries,145,USD,card
+TXN00051,U002,2026-09-16,expense,Transport,Ride-hailing trip,21,USD,card
+TXN00052,U002,2026-09-17,expense,Food,Weekly groceries,73,USD,cash
+TXN00053,U002,2026-09-18,expense,Food,Coffee and snacks,12,USD,cash
+TXN00054,U002,2026-09-25,income,Salary,Monthly salary,6200,USD,bank_transfer
+TXN00055,U002,2026-09-26,expense,Food,Weekly groceries,112,USD,card
+TXN00056,U002,2026-09-26,expense,Savings,Transfer to savings account,551,USD,bank_transfer
+TXN00057,U002,2026-10-01,expense,Rent,Monthly rent,1669,USD,bank_transfer
+TXN00058,U002,2026-10-02,expense,Food,Weekly groceries,65,USD,card
+TXN00059,U002,2026-10-03,expense,Food,Coffee and snacks,8,USD,bank_transfer
+TXN00060,U002,2026-10-09,expense,Food,Weekly groceries,136,USD,card
+TXN00061,U002,2026-10-09,expense,Transport,Public transport pass,32,USD,card
+TXN00062,U002,2026-10-09,expense,Utilities,Internet bill,49,USD,card
+TXN00063,U002,2026-10-11,expense,Utilities,Electricity bill,96,USD,wallet
+TXN00064,U002,2026-10-12,expense,Utilities,Mobile bill,46,USD,wallet
+TXN00065,U002,2026-10-16,expense,Food,Weekly groceries,126,USD,card
+TXN00066,U002,2026-10-20,expense,Food,Restaurant dinner,80,USD,card
+TXN00067,U002,2026-10-21,expense,Transport,Public transport pass,42,USD,card
+TXN00068,U002,2026-10-22,expense,Shopping,Clothing,106,USD,wallet
+TXN00069,U002,2026-10-25,income,Salary,Monthly salary,6200,USD,bank_transfer
+TXN00070,U002,2026-10-26,expense,Food,Weekly groceries,80,USD,card
+TXN00071,U002,2026-10-26,expense,Savings,Transfer to savings account,1082,USD,bank_transfer
+TXN00072,U002,2026-11-01,expense,Rent,Monthly rent,1660,USD,bank_transfer
+TXN00073,U002,2026-11-04,expense,Food,Weekly groceries,81,USD,cash
+TXN00074,U002,2026-11-10,expense,Food,Weekly groceries,142,USD,cash
+TXN00075,U002,2026-11-10,expense,Utilities,Electricity bill,151,USD,card
+TXN00076,U002,2026-11-10,expense,Utilities,Mobile bill,22,USD,card
+TXN00077,U002,2026-11-12,expense,Utilities,Internet bill,61,USD,card
+TXN00078,U002,2026-11-18,expense,Food,Weekly groceries,166,USD,card
+TXN00079,U002,2026-11-18,expense,Shopping,Personal care items,14,USD,bank_transfer
+TXN00080,U002,2026-11-24,expense,Shopping,Clothing,85,USD,card
+TXN00081,U002,2026-11-25,income,Salary,Monthly salary,6200,USD,bank_transfer
+TXN00082,U002,2026-11-26,expense,Food,Weekly groceries,123,USD,cash
+TXN00083,U002,2026-11-26,expense,Savings,Transfer to savings account,873,USD,bank_transfer
+TXN00084,U002,2026-11-29,expense,Food,Weekly groceries,116,USD,card
+TXN00085,U003,2026-09-01,expense,Rent,Monthly rent,1339,CAD,bank_transfer
+TXN00086,U003,2026-09-02,expense,Food,Weekly groceries,119,CAD,cash
+TXN00087,U003,2026-09-09,expense,Utilities,Electricity bill,179,CAD,wallet
+TXN00088,U003,2026-09-09,expense,Utilities,Mobile bill,94,CAD,wallet
+TXN00089,U003,2026-09-10,expense,Food,Weekly groceries,127,CAD,card
+TXN00090,U003,2026-09-12,expense,Utilities,Internet bill,120,CAD,card
+TXN00091,U003,2026-09-19,expense,Food,Weekly groceries,220,CAD,card
+TXN00092,U003,2026-09-21,expense,Shopping,Electronics accessory,166,CAD,bank_transfer
+TXN00093,U003,2026-09-22,expense,Transport,Fuel,58,CAD,card
+TXN00094,U003,2026-09-24,expense,Food,Weekly groceries,189,CAD,cash
+TXN00095,U003,2026-09-25,income,Salary,Monthly salary,5535,CAD,bank_transfer
+TXN00096,U003,2026-09-26,expense,Savings,Transfer to savings account,634,CAD,bank_transfer
+TXN00097,U003,2026-09-29,expense,Food,Weekly groceries,192,CAD,bank_transfer
+TXN00098,U003,2026-10-01,expense,Rent,Monthly rent,1374,CAD,bank_transfer
+TXN00099,U003,2026-10-04,expense,Food,Weekly groceries,158,CAD,cash
+TXN00100,U003,2026-10-07,expense,Shopping,Electronics accessory,142,CAD,bank_transfer
+TXN00101,U003,2026-10-08,expense,Utilities,Mobile bill,64,CAD,card
+TXN00102,U003,2026-10-10,expense,Transport,Public transport pass,49,CAD,card
+TXN00103,U003,2026-10-11,expense,Food,Weekly groceries,151,CAD,cash
+TXN00104,U003,2026-10-11,expense,Utilities,Electricity bill,177,CAD,wallet
+TXN00105,U003,2026-10-12,expense,Utilities,Internet bill,62,CAD,wallet
+TXN00106,U003,2026-10-15,expense,Entertainment,Cinema tickets,37,CAD,cash
+TXN00107,U003,2026-10-17,expense,Food,Restaurant dinner,72,CAD,card
+TXN00108,U003,2026-10-18,expense,Food,Weekly groceries,162,CAD,cash
+TXN00109,U003,2026-10-19,expense,Transport,Public transport pass,61,CAD,card
+TXN00110,U003,2026-10-24,expense,Food,Weekly groceries,112,CAD,cash
+TXN00111,U003,2026-10-25,income,Salary,Monthly salary,5535,CAD,bank_transfer
+TXN00112,U003,2026-10-26,expense,Savings,Transfer to savings account,709,CAD,bank_transfer
+TXN00113,U003,2026-11-01,expense,Rent,Monthly rent,1372,CAD,bank_transfer
+TXN00114,U003,2026-11-02,expense,Food,Weekly groceries,176,CAD,card
+TXN00115,U003,2026-11-05,expense,Entertainment,Weekend outing,83,CAD,wallet
+TXN00116,U003,2026-11-08,expense,Utilities,Mobile bill,68,CAD,wallet
+TXN00117,U003,2026-11-11,expense,Utilities,Electricity bill,150,CAD,card
+TXN00118,U003,2026-11-11,expense,Utilities,Internet bill,84,CAD,card
+TXN00119,U003,2026-11-12,expense,Food,Weekly groceries,98,CAD,cash
+TXN00120,U003,2026-11-15,expense,Transport,Ride-hailing trip,12,CAD,bank_transfer
+TXN00121,U003,2026-11-19,expense,Food,Weekly groceries,174,CAD,cash
+TXN00122,U003,2026-11-25,income,Salary,Monthly salary,5535,CAD,bank_transfer
+TXN00123,U003,2026-11-26,expense,Food,Weekly groceries,217,CAD,cash
+TXN00124,U003,2026-11-26,expense,Savings,Transfer to savings account,849,CAD,bank_transfer
+TXN00125,U003,2026-11-27,expense,Shopping,Clothing,153,CAD,wallet
+TXN00126,U003,2026-11-29,expense,Shopping,Electronics accessory,147,CAD,cash
+TXN00127,U004,2026-09-01,expense,Rent,Monthly rent,1561,CAD,bank_transfer
+TXN00128,U004,2026-09-05,expense,Food,Weekly groceries,108,CAD,card
+TXN00129,U004,2026-09-07,expense,Food,Weekly groceries,201,CAD,cash
+TXN00130,U004,2026-09-09,expense,Shopping,Electronics accessory,230,CAD,card
+TXN00131,U004,2026-09-11,expense,Utilities,Internet bill,58,CAD,wallet
+TXN00132,U004,2026-09-11,expense,Utilities,Mobile bill,64,CAD,card
+TXN00133,U004,2026-09-12,expense,Food,Weekly groceries,133,CAD,cash
+TXN00134,U004,2026-09-12,expense,Utilities,Electricity bill,200,CAD,wallet
+TXN00135,U004,2026-09-15,expense,Shopping,Clothing,96,CAD,wallet
+TXN00136,U004,2026-09-17,expense,Food,Weekly groceries,219,CAD,card
+TXN00137,U004,2026-09-21,expense,Shopping,Clothing,52,CAD,card
+TXN00138,U004,2026-09-25,income,Salary,Monthly salary,4860,CAD,bank_transfer
+TXN00139,U004,2026-09-26,expense,Food,Weekly groceries,169,CAD,card
+TXN00140,U004,2026-09-26,expense,Savings,Transfer to savings account,650,CAD,bank_transfer
+TXN00141,U004,2026-09-28,expense,Entertainment,Streaming subscription,20,CAD,wallet
+TXN00142,U004,2026-10-01,expense,Rent,Monthly rent,1545,CAD,bank_transfer
+TXN00143,U004,2026-10-05,expense,Food,Weekly groceries,189,CAD,card
+TXN00144,U004,2026-10-06,expense,Transport,Ride-hailing trip,37,CAD,bank_transfer
+TXN00145,U004,2026-10-09,expense,Food,Weekly groceries,165,CAD,card
+TXN00146,U004,2026-10-09,expense,Transport,Fuel,104,CAD,wallet
+TXN00147,U004,2026-10-09,expense,Utilities,Internet bill,105,CAD,card
+TXN00148,U004,2026-10-10,expense,Utilities,Electricity bill,183,CAD,card
+TXN00149,U004,2026-10-10,expense,Utilities,Mobile bill,70,CAD,wallet
+TXN00150,U004,2026-10-14,expense,Entertainment,Cinema tickets,43,CAD,bank_transfer
+TXN00151,U004,2026-10-16,expense,Food,Weekly groceries,125,CAD,cash
+TXN00152,U004,2026-10-23,expense,Food,Weekly groceries,142,CAD,cash
+TXN00153,U004,2026-10-25,income,Salary,Monthly salary,4860,CAD,bank_transfer
+TXN00154,U004,2026-10-26,expense,Savings,Transfer to savings account,990,CAD,bank_transfer
+TXN00155,U004,2026-10-31,expense,Food,Restaurant dinner,53,CAD,wallet
+TXN00156,U004,2026-11-01,expense,Rent,Monthly rent,1571,CAD,bank_transfer
+TXN00157,U004,2026-11-03,expense,Food,Weekly groceries,178,CAD,card
+TXN00158,U004,2026-11-07,expense,Food,Coffee and snacks,9,CAD,cash
+TXN00159,U004,2026-11-10,expense,Food,Weekly groceries,101,CAD,card
+TXN00160,U004,2026-11-10,expense,Utilities,Electricity bill,96,CAD,wallet
+TXN00161,U004,2026-11-10,expense,Utilities,Internet bill,80,CAD,wallet
+TXN00162,U004,2026-11-12,expense,Food,Weekly groceries,168,CAD,card
+TXN00163,U004,2026-11-12,expense,Utilities,Mobile bill,31,CAD,card
+TXN00164,U004,2026-11-16,expense,Food,Weekly groceries,117,CAD,card
+TXN00165,U004,2026-11-23,expense,Shopping,Electronics accessory,136,CAD,cash
+TXN00166,U004,2026-11-24,expense,Transport,Fuel,89,CAD,bank_transfer
+TXN00167,U004,2026-11-25,expense,Food,Weekly groceries,164,CAD,cash
+TXN00168,U004,2026-11-25,income,Salary,Monthly salary,4860,CAD,bank_transfer
+TXN00169,U004,2026-11-26,expense,Savings,Transfer to savings account,956,CAD,bank_transfer
+TXN00170,U005,2026-09-01,expense,Rent,Monthly rent,659,GBP,bank_transfer
+TXN00171,U005,2026-09-02,expense,Food,Weekly groceries,110,GBP,card
+TXN00172,U005,2026-09-03,expense,Transport,Public transport pass,27,GBP,wallet
+TXN00173,U005,2026-09-07,expense,Transport,Public transport pass,30,GBP,cash
+TXN00174,U005,2026-09-08,expense,Shopping,Clothing,46,GBP,wallet
+TXN00175,U005,2026-09-08,expense,Utilities,Internet bill,56,GBP,wallet
+TXN00176,U005,2026-09-09,expense,Food,Weekly groceries,66,GBP,cash
+TXN00177,U005,2026-09-09,expense,Utilities,Electricity bill,116,GBP,card
+TXN00178,U005,2026-09-10,expense,Utilities,Mobile bill,20,GBP,wallet
+TXN00179,U005,2026-09-16,expense,Food,Weekly groceries,113,GBP,cash
+TXN00180,U005,2026-09-19,expense,Entertainment,Cinema tickets,22,GBP,card
+TXN00181,U005,2026-09-24,expense,Food,Weekly groceries,106,GBP,cash
+TXN00182,U005,2026-09-25,income,Salary,Monthly salary,2720,GBP,bank_transfer
+TXN00183,U005,2026-09-26,expense,Savings,Transfer to savings account,178,GBP,bank_transfer
+TXN00184,U005,2026-10-01,expense,Rent,Monthly rent,679,GBP,bank_transfer
+TXN00185,U005,2026-10-03,expense,Food,Restaurant dinner,24,GBP,wallet
+TXN00186,U005,2026-10-04,expense,Food,Weekly groceries,82,GBP,cash
+TXN00187,U005,2026-10-08,expense,Utilities,Internet bill,58,GBP,wallet
+TXN00188,U005,2026-10-09,expense,Utilities,Mobile bill,17,GBP,wallet
+TXN00189,U005,2026-10-12,expense,Food,Weekly groceries,123,GBP,cash
+TXN00190,U005,2026-10-12,expense,Utilities,Electricity bill,124,GBP,wallet
+TXN00191,U005,2026-10-14,expense,Transport,Ride-hailing trip,17,GBP,wallet
+TXN00192,U005,2026-10-16,expense,Entertainment,Streaming subscription,12,GBP,card
+TXN00193,U005,2026-10-19,expense,Food,Weekly groceries,47,GBP,cash
+TXN00194,U005,2026-10-21,expense,Entertainment,Weekend outing,40,GBP,wallet
+TXN00195,U005,2026-10-25,expense,Food,Weekly groceries,83,GBP,card
+TXN00196,U005,2026-10-25,income,Salary,Monthly salary,2720,GBP,bank_transfer
+TXN00197,U005,2026-10-26,expense,Savings,Transfer to savings account,405,GBP,bank_transfer
+TXN00198,U005,2026-10-27,expense,Food,Coffee and snacks,4,GBP,cash
+TXN00199,U005,2026-11-01,expense,Rent,Monthly rent,682,GBP,bank_transfer
+TXN00200,U005,2026-11-05,expense,Food,Weekly groceries,118,GBP,card
+TXN00201,U005,2026-11-09,expense,Utilities,Mobile bill,23,GBP,wallet
+TXN00202,U005,2026-11-10,expense,Food,Weekly groceries,99,GBP,card
+TXN00203,U005,2026-11-11,expense,Utilities,Electricity bill,77,GBP,wallet
+TXN00204,U005,2026-11-12,expense,Utilities,Internet bill,66,GBP,card
+TXN00205,U005,2026-11-18,expense,Transport,Ride-hailing trip,8,GBP,cash
+TXN00206,U005,2026-11-19,expense,Food,Weekly groceries,64,GBP,card
+TXN00207,U005,2026-11-23,expense,Shopping,Personal care items,18,GBP,wallet
+TXN00208,U005,2026-11-24,expense,Food,Restaurant dinner,26,GBP,wallet
+TXN00209,U005,2026-11-25,expense,Food,Restaurant dinner,46,GBP,bank_transfer
+TXN00210,U005,2026-11-25,income,Salary,Monthly salary,2720,GBP,bank_transfer
+TXN00211,U005,2026-11-26,expense,Food,Weekly groceries,129,GBP,card
+TXN00212,U005,2026-11-26,expense,Savings,Transfer to savings account,395,GBP,bank_transfer
+TXN00213,U006,2026-09-01,expense,Rent,Monthly rent,577,GBP,bank_transfer
+TXN00214,U006,2026-09-03,expense,Food,Coffee and snacks,5,GBP,bank_transfer
+TXN00215,U006,2026-09-05,expense,Food,Weekly groceries,138,GBP,card
+TXN00216,U006,2026-09-08,expense,Utilities,Mobile bill,27,GBP,wallet
+TXN00217,U006,2026-09-09,expense,Utilities,Internet bill,52,GBP,wallet
+TXN00218,U006,2026-09-11,expense,Entertainment,Cinema tickets,20,GBP,card
+TXN00219,U006,2026-09-11,expense,Utilities,Electricity bill,85,GBP,card
+TXN00220,U006,2026-09-12,expense,Food,Weekly groceries,111,GBP,cash
+TXN00221,U006,2026-09-16,expense,Food,Weekly groceries,116,GBP,cash
+TXN00222,U006,2026-09-23,expense,Food,Weekly groceries,103,GBP,card
+TXN00223,U006,2026-09-25,income,Salary,Monthly salary,2080,GBP,bank_transfer
+TXN00224,U006,2026-09-26,expense,Savings,Transfer to savings account,346,GBP,bank_transfer
+TXN00225,U006,2026-09-28,expense,Shopping,Personal care items,28,GBP,wallet
+TXN00226,U006,2026-10-01,expense,Rent,Monthly rent,555,GBP,bank_transfer
+TXN00227,U006,2026-10-03,expense,Food,Weekly groceries,54,GBP,cash
+TXN00228,U006,2026-10-07,expense,Entertainment,Cinema tickets,31,GBP,card
+TXN00229,U006,2026-10-08,expense,Utilities,Electricity bill,94,GBP,card
+TXN00230,U006,2026-10-08,expense,Utilities,Internet bill,41,GBP,wallet
+TXN00231,U006,2026-10-10,expense,Food,Weekly groceries,90,GBP,card
+TXN00232,U006,2026-10-10,expense,Utilities,Mobile bill,29,GBP,wallet
+TXN00233,U006,2026-10-19,expense,Entertainment,Cinema tickets,17,GBP,bank_transfer
+TXN00234,U006,2026-10-19,expense,Food,Weekly groceries,98,GBP,card
+TXN00235,U006,2026-10-19,expense,Transport,Ride-hailing trip,12,GBP,bank_transfer
+TXN00236,U006,2026-10-25,income,Salary,Monthly salary,2080,GBP,bank_transfer
+TXN00237,U006,2026-10-26,expense,Food,Weekly groceries,126,GBP,card
+TXN00238,U006,2026-10-26,expense,Savings,Transfer to savings account,145,GBP,bank_transfer
+TXN00239,U006,2026-11-01,expense,Rent,Monthly rent,552,GBP,bank_transfer
+TXN00240,U006,2026-11-02,expense,Food,Weekly groceries,126,GBP,cash
+TXN00241,U006,2026-11-08,expense,Utilities,Electricity bill,145,GBP,wallet
+TXN00242,U006,2026-11-09,expense,Shopping,Clothing,126,GBP,bank_transfer
+TXN00243,U006,2026-11-09,expense,Utilities,Internet bill,55,GBP,card
+TXN00244,U006,2026-11-12,expense,Entertainment,Weekend outing,24,GBP,bank_transfer
+TXN00245,U006,2026-11-12,expense,Food,Restaurant dinner,44,GBP,wallet
+TXN00246,U006,2026-11-12,expense,Food,Weekly groceries,49,GBP,card
+TXN00247,U006,2026-11-12,expense,Utilities,Mobile bill,27,GBP,card
+TXN00248,U006,2026-11-15,expense,Shopping,Clothing,104,GBP,cash
+TXN00249,U006,2026-11-16,expense,Food,Weekly groceries,114,GBP,cash
+TXN00250,U006,2026-11-22,expense,Shopping,Clothing,37,GBP,bank_transfer
+TXN00251,U006,2026-11-24,expense,Food,Weekly groceries,70,GBP,cash
+TXN00252,U006,2026-11-25,income,Salary,Monthly salary,2080,GBP,bank_transfer
+TXN00253,U006,2026-11-26,expense,Savings,Transfer to savings account,285,GBP,bank_transfer
+TXN00254,U007,2026-09-01,expense,Rent,Monthly rent,1136,GBP,bank_transfer
+TXN00255,U007,2026-09-04,expense,Food,Weekly groceries,109,GBP,cash
+TXN00256,U007,2026-09-04,expense,Shopping,Clothing,126,GBP,card
+TXN00257,U007,2026-09-08,expense,Utilities,Internet bill,47,GBP,card
+TXN00258,U007,2026-09-09,expense,Utilities,Mobile bill,43,GBP,wallet
+TXN00259,U007,2026-09-10,expense,Food,Weekly groceries,124,GBP,cash
+TXN00260,U007,2026-09-10,expense,Utilities,Electricity bill,96,GBP,card
+TXN00261,U007,2026-09-19,expense,Food,Weekly groceries,115,GBP,cash
+TXN00262,U007,2026-09-21,expense,Transport,Public transport pass,44,GBP,bank_transfer
+TXN00263,U007,2026-09-24,expense,Food,Weekly groceries,95,GBP,cash
+TXN00264,U007,2026-09-25,income,Salary,Monthly salary,3440,GBP,bank_transfer
+TXN00265,U007,2026-09-26,expense,Savings,Transfer to savings account,280,GBP,bank_transfer
+TXN00266,U007,2026-09-29,expense,Shopping,Personal care items,38,GBP,wallet
+TXN00267,U007,2026-10-01,expense,Rent,Monthly rent,1080,GBP,bank_transfer
+TXN00268,U007,2026-10-04,expense,Food,Weekly groceries,99,GBP,card
+TXN00269,U007,2026-10-10,expense,Food,Weekly groceries,53,GBP,card
+TXN00270,U007,2026-10-10,expense,Utilities,Internet bill,69,GBP,card
+TXN00271,U007,2026-10-10,expense,Utilities,Mobile bill,42,GBP,card
+TXN00272,U007,2026-10-11,expense,Food,Weekly groceries,84,GBP,bank_transfer
+TXN00273,U007,2026-10-12,expense,Utilities,Electricity bill,59,GBP,card
+TXN00274,U007,2026-10-18,expense,Food,Weekly groceries,46,GBP,card
+TXN00275,U007,2026-10-19,expense,Shopping,Personal care items,12,GBP,card
+TXN00276,U007,2026-10-21,expense,Shopping,Electronics accessory,135,GBP,wallet
+TXN00277,U007,2026-10-22,expense,Entertainment,Cinema tickets,12,GBP,wallet
+TXN00278,U007,2026-10-25,income,Salary,Monthly salary,3440,GBP,bank_transfer
+TXN00279,U007,2026-10-26,expense,Food,Weekly groceries,97,GBP,cash
+TXN00280,U007,2026-10-26,expense,Savings,Transfer to savings account,443,GBP,bank_transfer
+TXN00281,U007,2026-11-01,expense,Rent,Monthly rent,1101,GBP,bank_transfer
+TXN00282,U007,2026-11-05,expense,Food,Weekly groceries,85,GBP,cash
+TXN00283,U007,2026-11-08,expense,Utilities,Internet bill,57,GBP,card
+TXN00284,U007,2026-11-10,expense,Shopping,Personal care items,20,GBP,cash
+TXN00285,U007,2026-11-11,expense,Utilities,Mobile bill,30,GBP,wallet
+TXN00286,U007,2026-11-12,expense,Food,Weekly groceries,68,GBP,card
+TXN00287,U007,2026-11-12,expense,Utilities,Electricity bill,96,GBP,wallet
+TXN00288,U007,2026-11-16,expense,Transport,Public transport pass,28,GBP,bank_transfer
+TXN00289,U007,2026-11-18,expense,Food,Coffee and snacks,7,GBP,wallet
+TXN00290,U007,2026-11-19,expense,Food,Restaurant dinner,21,GBP,card
+TXN00291,U007,2026-11-19,expense,Food,Weekly groceries,59,GBP,card
+TXN00292,U007,2026-11-25,income,Salary,Monthly salary,3440,GBP,bank_transfer
+TXN00293,U007,2026-11-25,expense,Shopping,Personal care items,24,GBP,card
+TXN00294,U007,2026-11-26,expense,Food,Weekly groceries,60,GBP,card
+TXN00295,U007,2026-11-26,expense,Savings,Transfer to savings account,443,GBP,bank_transfer
+TXN00296,U008,2026-09-01,expense,Rent,Monthly rent,1857,AUD,bank_transfer
+TXN00297,U008,2026-09-05,expense,Food,Weekly groceries,144,AUD,cash
+TXN00298,U008,2026-09-08,expense,Utilities,Mobile bill,37,AUD,wallet
+TXN00299,U008,2026-09-09,expense,Entertainment,Cinema tickets,26,AUD,bank_transfer
+TXN00300,U008,2026-09-09,expense,Utilities,Internet bill,104,AUD,card
+TXN00301,U008,2026-09-10,expense,Entertainment,Streaming subscription,32,AUD,bank_transfer
+TXN00302,U008,2026-09-10,expense,Utilities,Electricity bill,247,AUD,card
+TXN00303,U008,2026-09-11,expense,Food,Weekly groceries,214,AUD,card
+TXN00304,U008,2026-09-13,expense,Food,Weekly groceries,209,AUD,cash
+TXN00305,U008,2026-09-16,expense,Food,Weekly groceries,124,AUD,card
+TXN00306,U008,2026-09-16,expense,Food,Weekly groceries,185,AUD,wallet
+TXN00307,U008,2026-09-23,expense,Food,Weekly groceries,139,AUD,cash
+TXN00308,U008,2026-09-25,income,Salary,Monthly salary,7752,AUD,bank_transfer
+TXN00309,U008,2026-09-25,expense,Shopping,Clothing,59,AUD,bank_transfer
+TXN00310,U008,2026-09-26,expense,Savings,Transfer to savings account,1614,AUD,bank_transfer
+TXN00311,U008,2026-10-01,expense,Rent,Monthly rent,1902,AUD,bank_transfer
+TXN00312,U008,2026-10-04,expense,Food,Weekly groceries,93,AUD,cash
+TXN00313,U008,2026-10-05,expense,Transport,Fuel,67,AUD,cash
+TXN00314,U008,2026-10-10,expense,Food,Weekly groceries,221,AUD,cash
+TXN00315,U008,2026-10-10,expense,Utilities,Electricity bill,108,AUD,card
+TXN00316,U008,2026-10-11,expense,Shopping,Clothing,162,AUD,card
+TXN00317,U008,2026-10-11,expense,Shopping,Personal care items,21,AUD,wallet
+TXN00318,U008,2026-10-11,expense,Utilities,Internet bill,78,AUD,wallet
+TXN00319,U008,2026-10-12,expense,Transport,Ride-hailing trip,40,AUD,cash
+TXN00320,U008,2026-10-12,expense,Utilities,Mobile bill,58,AUD,wallet
+TXN00321,U008,2026-10-16,expense,Food,Weekly groceries,139,AUD,cash
+TXN00322,U008,2026-10-25,income,Salary,Monthly salary,7752,AUD,bank_transfer
+TXN00323,U008,2026-10-26,expense,Food,Weekly groceries,166,AUD,cash
+TXN00324,U008,2026-10-26,expense,Savings,Transfer to savings account,1962,AUD,bank_transfer
+TXN00325,U008,2026-10-31,expense,Food,Weekly groceries,208,AUD,wallet
+TXN00326,U008,2026-11-01,expense,Rent,Monthly rent,1866,AUD,bank_transfer
+TXN00327,U008,2026-11-05,expense,Food,Weekly groceries,234,AUD,card
+TXN00328,U008,2026-11-08,expense,Utilities,Electricity bill,141,AUD,card
+TXN00329,U008,2026-11-10,expense,Utilities,Internet bill,109,AUD,card
+TXN00330,U008,2026-11-11,expense,Food,Weekly groceries,183,AUD,card
+TXN00331,U008,2026-11-11,expense,Shopping,Clothing,59,AUD,bank_transfer
+TXN00332,U008,2026-11-12,expense,Utilities,Mobile bill,69,AUD,card
+TXN00333,U008,2026-11-14,expense,Shopping,Electronics accessory,259,AUD,card
+TXN00334,U008,2026-11-17,expense,Entertainment,Cinema tickets,33,AUD,bank_transfer
+TXN00335,U008,2026-11-19,expense,Food,Weekly groceries,120,AUD,cash
+TXN00336,U008,2026-11-19,expense,Shopping,Clothing,185,AUD,bank_transfer
+TXN00337,U008,2026-11-23,expense,Food,Weekly groceries,151,AUD,card
+TXN00338,U008,2026-11-25,income,Salary,Monthly salary,7752,AUD,bank_transfer
+TXN00339,U008,2026-11-26,expense,Savings,Transfer to savings account,2377,AUD,bank_transfer
+TXN00340,U008,2026-11-28,expense,Shopping,Personal care items,62,AUD,cash
+TXN00341,U009,2026-09-01,expense,Rent,Monthly rent,1822,AUD,bank_transfer
+TXN00342,U009,2026-09-03,expense,Food,Weekly groceries,225,AUD,cash
+TXN00343,U009,2026-09-09,expense,Utilities,Internet bill,126,AUD,card
+TXN00344,U009,2026-09-10,expense,Food,Weekly groceries,112,AUD,card
+TXN00345,U009,2026-09-10,expense,Utilities,Electricity bill,198,AUD,wallet
+TXN00346,U009,2026-09-11,expense,Utilities,Mobile bill,56,AUD,wallet
+TXN00347,U009,2026-09-14,expense,Entertainment,Streaming subscription,25,AUD,wallet
+TXN00348,U009,2026-09-18,expense,Food,Weekly groceries,193,AUD,card
+TXN00349,U009,2026-09-25,expense,Food,Weekly groceries,232,AUD,cash
+TXN00350,U009,2026-09-25,income,Salary,Monthly salary,5928,AUD,bank_transfer
+TXN00351,U009,2026-09-26,expense,Savings,Transfer to savings account,1941,AUD,bank_transfer
+TXN00352,U009,2026-09-26,expense,Shopping,Personal care items,43,AUD,bank_transfer
+TXN00353,U009,2026-09-27,expense,Transport,Fuel,115,AUD,cash
+TXN00354,U009,2026-10-01,expense,Rent,Monthly rent,1743,AUD,bank_transfer
+TXN00355,U009,2026-10-02,expense,Food,Restaurant dinner,54,AUD,wallet
+TXN00356,U009,2026-10-02,expense,Food,Weekly groceries,210,AUD,card
+TXN00357,U009,2026-10-02,expense,Transport,Fuel,85,AUD,cash
+TXN00358,U009,2026-10-08,expense,Food,Restaurant dinner,28,AUD,bank_transfer
+TXN00359,U009,2026-10-09,expense,Food,Weekly groceries,145,AUD,cash
+TXN00360,U009,2026-10-09,expense,Utilities,Mobile bill,76,AUD,wallet
+TXN00361,U009,2026-10-11,expense,Utilities,Internet bill,100,AUD,card
+TXN00362,U009,2026-10-12,expense,Utilities,Electricity bill,268,AUD,wallet
+TXN00363,U009,2026-10-19,expense,Food,Weekly groceries,205,AUD,cash
+TXN00364,U009,2026-10-20,expense,Entertainment,Cinema tickets,16,AUD,bank_transfer
+TXN00365,U009,2026-10-23,expense,Food,Weekly groceries,215,AUD,cash
+TXN00366,U009,2026-10-25,income,Salary,Monthly salary,5928,AUD,bank_transfer
+TXN00367,U009,2026-10-26,expense,Savings,Transfer to savings account,926,AUD,bank_transfer
+TXN00368,U009,2026-11-01,expense,Rent,Monthly rent,1787,AUD,bank_transfer
+TXN00369,U009,2026-11-01,expense,Shopping,Personal care items,32,AUD,cash
+TXN00370,U009,2026-11-03,expense,Food,Weekly groceries,188,AUD,card
+TXN00371,U009,2026-11-03,expense,Transport,Fuel,128,AUD,card
+TXN00372,U009,2026-11-06,expense,Shopping,Personal care items,69,AUD,wallet
+TXN00373,U009,2026-11-08,expense,Utilities,Internet bill,70,AUD,wallet
+TXN00374,U009,2026-11-08,expense,Utilities,Mobile bill,43,AUD,card
+TXN00375,U009,2026-11-11,expense,Food,Weekly groceries,125,AUD,card
+TXN00376,U009,2026-11-11,expense,Utilities,Electricity bill,98,AUD,wallet
+TXN00377,U009,2026-11-18,expense,Food,Weekly groceries,102,AUD,card
+TXN00378,U009,2026-11-24,expense,Food,Coffee and snacks,14,AUD,bank_transfer
+TXN00379,U009,2026-11-25,income,Salary,Monthly salary,5928,AUD,bank_transfer
+TXN00380,U009,2026-11-26,expense,Food,Weekly groceries,193,AUD,cash
+TXN00381,U009,2026-11-26,expense,Savings,Transfer to savings account,915,AUD,bank_transfer
+TXN00382,U010,2026-09-01,expense,Rent,Monthly rent,746,EUR,bank_transfer
+TXN00383,U010,2026-09-04,expense,Food,Weekly groceries,65,EUR,cash
+TXN00384,U010,2026-09-04,expense,Shopping,Electronics accessory,43,EUR,bank_transfer
+TXN00385,U010,2026-09-10,expense,Utilities,Internet bill,45,EUR,wallet
+TXN00386,U010,2026-09-10,expense,Utilities,Mobile bill,47,EUR,wallet
+TXN00387,U010,2026-09-12,expense,Food,Weekly groceries,134,EUR,card
+TXN00388,U010,2026-09-12,expense,Utilities,Electricity bill,107,EUR,wallet
+TXN00389,U010,2026-09-19,expense,Food,Weekly groceries,115,EUR,cash
+TXN00390,U010,2026-09-23,expense,Entertainment,Weekend outing,52,EUR,bank_transfer
+TXN00391,U010,2026-09-23,expense,Food,Weekly groceries,108,EUR,card
+TXN00392,U010,2026-09-24,expense,Entertainment,Streaming subscription,20,EUR,wallet
+TXN00393,U010,2026-09-25,income,Salary,Monthly salary,2976,EUR,bank_transfer
+TXN00394,U010,2026-09-26,expense,Savings,Transfer to savings account,282,EUR,bank_transfer
+TXN00395,U010,2026-09-26,expense,Shopping,Personal care items,33,EUR,card
+TXN00396,U010,2026-09-26,expense,Shopping,Personal care items,39,EUR,wallet
+TXN00397,U010,2026-10-01,expense,Rent,Monthly rent,706,EUR,bank_transfer
+TXN00398,U010,2026-10-03,expense,Food,Weekly groceries,102,EUR,cash
+TXN00399,U010,2026-10-06,expense,Food,Restaurant dinner,59,EUR,card
+TXN00400,U010,2026-10-08,expense,Shopping,Personal care items,13,EUR,cash
+TXN00401,U010,2026-10-08,expense,Utilities,Electricity bill,82,EUR,wallet
+TXN00402,U010,2026-10-10,expense,Food,Weekly groceries,124,EUR,card
+TXN00403,U010,2026-10-11,expense,Utilities,Internet bill,70,EUR,card
+TXN00404,U010,2026-10-11,expense,Utilities,Mobile bill,56,EUR,card
+TXN00405,U010,2026-10-12,expense,Shopping,Personal care items,36,EUR,bank_transfer
+TXN00406,U010,2026-10-19,expense,Food,Weekly groceries,117,EUR,card
+TXN00407,U010,2026-10-23,expense,Shopping,Clothing,112,EUR,cash
+TXN00408,U010,2026-10-25,expense,Food,Weekly groceries,136,EUR,card
+TXN00409,U010,2026-10-25,income,Salary,Monthly salary,2976,EUR,bank_transfer
+TXN00410,U010,2026-10-26,expense,Savings,Transfer to savings account,296,EUR,bank_transfer
+TXN00411,U010,2026-10-30,expense,Shopping,Personal care items,42,EUR,cash
+TXN00412,U010,2026-11-01,expense,Rent,Monthly rent,730,EUR,bank_transfer
+TXN00413,U010,2026-11-03,expense,Food,Weekly groceries,63,EUR,bank_transfer
+TXN00414,U010,2026-11-03,expense,Food,Weekly groceries,152,EUR,cash
+TXN00415,U010,2026-11-08,expense,Utilities,Internet bill,63,EUR,wallet
+TXN00416,U010,2026-11-11,expense,Utilities,Electricity bill,147,EUR,card
+TXN00417,U010,2026-11-12,expense,Food,Weekly groceries,113,EUR,card
+TXN00418,U010,2026-11-12,expense,Utilities,Mobile bill,35,EUR,card
+TXN00419,U010,2026-11-17,expense,Food,Weekly groceries,108,EUR,card
+TXN00420,U010,2026-11-17,expense,Transport,Ride-hailing trip,28,EUR,bank_transfer
+TXN00421,U010,2026-11-18,expense,Transport,Public transport pass,41,EUR,card
+TXN00422,U010,2026-11-19,expense,Transport,Public transport pass,34,EUR,bank_transfer
+TXN00423,U010,2026-11-23,expense,Food,Weekly groceries,98,EUR,card
+TXN00424,U010,2026-11-25,income,Salary,Monthly salary,2976,EUR,bank_transfer
+TXN00425,U010,2026-11-26,expense,Savings,Transfer to savings account,457,EUR,bank_transfer
+TXN00426,U011,2026-09-01,expense,Rent,Monthly rent,1300,EUR,bank_transfer
+TXN00427,U011,2026-09-02,expense,Transport,Fuel,46,EUR,wallet
+TXN00428,U011,2026-09-05,expense,Food,Weekly groceries,92,EUR,card
+TXN00429,U011,2026-09-09,expense,Utilities,Internet bill,80,EUR,wallet
+TXN00430,U011,2026-09-11,expense,Food,Weekly groceries,129,EUR,cash
+TXN00431,U011,2026-09-11,expense,Utilities,Mobile bill,19,EUR,wallet
+TXN00432,U011,2026-09-12,expense,Utilities,Electricity bill,96,EUR,wallet
+TXN00433,U011,2026-09-16,expense,Transport,Fuel,83,EUR,bank_transfer
+TXN00434,U011,2026-09-19,expense,Food,Weekly groceries,65,EUR,card
+TXN00435,U011,2026-09-25,expense,Food,Weekly groceries,69,EUR,cash
+TXN00436,U011,2026-09-25,income,Salary,Monthly salary,4278,EUR,bank_transfer
+TXN00437,U011,2026-09-26,expense,Savings,Transfer to savings account,505,EUR,bank_transfer
+TXN00438,U011,2026-09-27,expense,Transport,Fuel,50,EUR,bank_transfer
+TXN00439,U011,2026-10-01,expense,Rent,Monthly rent,1297,EUR,bank_transfer
+TXN00440,U011,2026-10-03,expense,Food,Weekly groceries,147,EUR,cash
+TXN00441,U011,2026-10-09,expense,Utilities,Electricity bill,73,EUR,card
+TXN00442,U011,2026-10-10,expense,Utilities,Internet bill,70,EUR,wallet
+TXN00443,U011,2026-10-10,expense,Utilities,Mobile bill,45,EUR,wallet
+TXN00444,U011,2026-10-11,expense,Food,Weekly groceries,52,EUR,card
+TXN00445,U011,2026-10-12,expense,Food,Restaurant dinner,52,EUR,bank_transfer
+TXN00446,U011,2026-10-18,expense,Food,Weekly groceries,94,EUR,cash
+TXN00447,U011,2026-10-20,expense,Transport,Fuel,59,EUR,card
+TXN00448,U011,2026-10-23,expense,Food,Weekly groceries,86,EUR,wallet
+TXN00449,U011,2026-10-25,expense,Food,Weekly groceries,137,EUR,card
+TXN00450,U011,2026-10-25,income,Salary,Monthly salary,4278,EUR,bank_transfer
+TXN00451,U011,2026-10-26,expense,Savings,Transfer to savings account,405,EUR,bank_transfer
+TXN00452,U011,2026-11-01,expense,Rent,Monthly rent,1334,EUR,bank_transfer
+TXN00453,U011,2026-11-04,expense,Food,Weekly groceries,136,EUR,cash
+TXN00454,U011,2026-11-07,expense,Transport,Public transport pass,66,EUR,wallet
+TXN00455,U011,2026-11-09,expense,Food,Weekly groceries,103,EUR,card
+TXN00456,U011,2026-11-10,expense,Utilities,Electricity bill,80,EUR,wallet
+TXN00457,U011,2026-11-11,expense,Food,Restaurant dinner,34,EUR,cash
+TXN00458,U011,2026-11-12,expense,Utilities,Internet bill,61,EUR,wallet
+TXN00459,U011,2026-11-12,expense,Utilities,Mobile bill,34,EUR,wallet
+TXN00460,U011,2026-11-16,expense,Food,Weekly groceries,99,EUR,cash
+TXN00461,U011,2026-11-24,expense,Food,Weekly groceries,122,EUR,card
+TXN00462,U011,2026-11-25,expense,Entertainment,Weekend outing,60,EUR,card
+TXN00463,U011,2026-11-25,income,Salary,Monthly salary,4278,EUR,bank_transfer
+TXN00464,U011,2026-11-26,expense,Savings,Transfer to savings account,530,EUR,bank_transfer
+TXN00465,U012,2026-09-01,expense,Rent,Monthly rent,2428,USD,bank_transfer
+TXN00466,U012,2026-09-04,expense,Food,Weekly groceries,138,USD,cash
+TXN00467,U012,2026-09-07,expense,Entertainment,Streaming subscription,21,USD,bank_transfer
+TXN00468,U012,2026-09-08,expense,Transport,Public transport pass,28,USD,wallet
+TXN00469,U012,2026-09-10,expense,Utilities,Electricity bill,155,USD,wallet
+TXN00470,U012,2026-09-11,expense,Food,Weekly groceries,110,USD,cash
+TXN00471,U012,2026-09-12,expense,Utilities,Internet bill,76,USD,wallet
+TXN00472,U012,2026-09-12,expense,Utilities,Mobile bill,38,USD,wallet
+TXN00473,U012,2026-09-18,expense,Food,Weekly groceries,76,USD,cash
+TXN00474,U012,2026-09-20,expense,Transport,Fuel,70,USD,card
+TXN00475,U012,2026-09-23,expense,Food,Restaurant dinner,22,USD,bank_transfer
+TXN00476,U012,2026-09-25,income,Salary,Monthly salary,7400,USD,bank_transfer
+TXN00477,U012,2026-09-26,expense,Food,Weekly groceries,161,USD,card
+TXN00478,U012,2026-09-26,expense,Savings,Transfer to savings account,683,USD,bank_transfer
+TXN00479,U012,2026-10-01,expense,Rent,Monthly rent,2458,USD,bank_transfer
+TXN00480,U012,2026-10-03,expense,Food,Weekly groceries,121,USD,card
+TXN00481,U012,2026-10-06,expense,Shopping,Personal care items,10,USD,bank_transfer
+TXN00482,U012,2026-10-07,expense,Entertainment,Cinema tickets,29,USD,wallet
+TXN00483,U012,2026-10-09,expense,Utilities,Electricity bill,120,USD,wallet
+TXN00484,U012,2026-10-10,expense,Food,Weekly groceries,112,USD,card
+TXN00485,U012,2026-10-10,expense,Utilities,Mobile bill,29,USD,card
+TXN00486,U012,2026-10-11,expense,Utilities,Internet bill,80,USD,wallet
+TXN00487,U012,2026-10-19,expense,Food,Weekly groceries,126,USD,cash
+TXN00488,U012,2026-10-20,expense,Transport,Fuel,92,USD,wallet
+TXN00489,U012,2026-10-21,expense,Shopping,Electronics accessory,122,USD,cash
+TXN00490,U012,2026-10-23,expense,Food,Weekly groceries,62,USD,card
+TXN00491,U012,2026-10-25,income,Salary,Monthly salary,7400,USD,bank_transfer
+TXN00492,U012,2026-10-26,expense,Savings,Transfer to savings account,979,USD,bank_transfer
+TXN00493,U012,2026-11-01,expense,Rent,Monthly rent,2405,USD,bank_transfer
+TXN00494,U012,2026-11-04,expense,Food,Weekly groceries,133,USD,card
+TXN00495,U012,2026-11-09,expense,Food,Weekly groceries,96,USD,cash
+TXN00496,U012,2026-11-09,expense,Utilities,Electricity bill,130,USD,card
+TXN00497,U012,2026-11-10,expense,Utilities,Internet bill,61,USD,wallet
+TXN00498,U012,2026-11-10,expense,Utilities,Mobile bill,36,USD,card
+TXN00499,U012,2026-11-11,expense,Transport,Fuel,81,USD,cash
+TXN00500,U012,2026-11-16,expense,Food,Weekly groceries,140,USD,cash
+TXN00501,U012,2026-11-23,expense,Shopping,Electronics accessory,122,USD,cash
+TXN00502,U012,2026-11-24,expense,Food,Weekly groceries,73,USD,card
+TXN00503,U012,2026-11-25,income,Salary,Monthly salary,7400,USD,bank_transfer
+TXN00504,U012,2026-11-25,expense,Transport,Public transport pass,69,USD,wallet
+TXN00505,U012,2026-11-26,expense,Savings,Transfer to savings account,1275,USD,bank_transfer
+TXN00506,U012,2026-11-30,expense,Shopping,Clothing,83,USD,cash

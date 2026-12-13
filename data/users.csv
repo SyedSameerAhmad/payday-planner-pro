@@ -1,0 +1,13 @@
+user_id,name,email,city,country,monthly_income,currency,joined_date
+U001,Ava Thompson,ava.thompson@example.com,Austin,United States,4800,USD,2025-11-04
+U002,Liam Carter,liam.carter@example.com,Seattle,United States,6200,USD,2025-01-10
+U003,Sophie Martin,sophie.martin@example.com,Toronto,Canada,5535,CAD,2025-07-17
+U004,Noah Wilson,noah.wilson@example.com,Vancouver,Canada,4860,CAD,2025-05-14
+U005,Emily Clarke,emily.clarke@example.com,London,United Kingdom,2720,GBP,2025-02-13
+U006,Oliver Bennett,oliver.bennett@example.com,Manchester,United Kingdom,2080,GBP,2025-06-03
+U007,Isla Murphy,isla.murphy@example.com,Edinburgh,United Kingdom,3440,GBP,2025-09-11
+U008,Jack Robinson,jack.robinson@example.com,Sydney,Australia,7752,AUD,2025-02-12
+U009,Chloe Harris,chloe.harris@example.com,Melbourne,Australia,5928,AUD,2025-08-28
+U010,Lena Fischer,lena.fischer@example.com,Berlin,Germany,2976,EUR,2025-04-27
+U011,Jonas Weber,jonas.weber@example.com,Munich,Germany,4278,EUR,2025-05-02
+U012,Grace Turner,grace.turner@example.com,New York,United States,7400,USD,2025-10-28

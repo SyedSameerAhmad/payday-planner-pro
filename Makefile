@@ -1,0 +1,30 @@
+PYTHON ?= python3
+
+.PHONY: help setup data test lint fmt check clean
+
+help:  ## Show available targets
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
+
+setup:  ## Create virtualenv and install dependencies
+	$(PYTHON) -m venv .venv
+	.venv/bin/pip install --upgrade pip
+	.venv/bin/pip install -r requirements.txt
+
+data:  ## Regenerate the sample dataset
+	$(PYTHON) scripts/generate_sample_data.py
+
+test:  ## Run the test suite
+	pytest -q
+
+lint:  ## Run the linter
+	ruff check .
+
+fmt:  ## Auto-fix lint issues and format
+	ruff check --fix .
+	ruff format .
+
+check: lint test  ## Lint + test (what CI runs)
+
+clean:  ## Remove caches
+	rm -rf .pytest_cache .ruff_cache
+	find . -name '__pycache__' -type d -prune -exec rm -rf {} +
