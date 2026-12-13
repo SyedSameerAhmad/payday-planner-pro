@@ -1,5 +1,7 @@
 # Payday Planner Pro
 
+[![CI](https://github.com/SyedSameerAhmad/payday-planner-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/SyedSameerAhmad/payday-planner-pro/actions/workflows/ci.yml)
+
 A personal-finance analytics toolkit: generate realistic multi-currency transaction data, analyse spending by category, and build toward budgeting insights and alerts.
 
 > **Status:** Week 1 — foundation and sample dataset.
