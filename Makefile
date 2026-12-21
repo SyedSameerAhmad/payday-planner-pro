@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: help setup data fx eda test lint fmt check clean
+.PHONY: help setup data fx eda budget test lint fmt check clean
 
 help:  ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
@@ -18,6 +18,10 @@ fx: data  ## Regenerate USD data and monthly summary
 
 eda: fx  ## Regenerate charts and EDA report
 	$(PYTHON) scripts/eda_report.py
+
+budget: eda  ## Generate budgets, status and alerts
+	$(PYTHON) scripts/generate_budgets.py
+	$(PYTHON) scripts/evaluate_budgets.py
 
 test:  ## Run the test suite
 	pytest -q

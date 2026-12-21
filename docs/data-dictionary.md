@@ -127,3 +127,69 @@ One row per user per month (12 users × 3 months).
 
 > ⚠️ Never aggregate the raw `amount` column across currencies. Use
 > `amount_usd` from `transactions_usd.csv` or the prebuilt summary table.
+
+---
+
+## `data/budgets.csv` — 84 rows
+
+One row per user (12) per category (7). Limits are monthly, in USD, derived
+from each user's mean `income_usd` in `monthly_summary.csv`.
+
+| Column | Description | Example |
+|---|---|---|
+| `user_id` | User key | `U001` |
+| `category` | One of the 7 categories | `Food` |
+| `goal_type` | `cap` (max spend) or `floor` (min savings) | `cap` |
+| `monthly_limit_usd` | Monthly limit, rounded to cents | `864.00` |
+| `rule` | How the limit was derived | `18% of net income` |
+| `source` | Data the limit was derived from | `monthly_summary.csv (mean income_usd)` |
+
+### Category rules
+
+| Category | Rule |
+|---|---|
+| Rent | min(35% of income, observed average rent × 1.03) |
+| Food | 18% of income (cap) |
+| Transport | 10% of income (cap) |
+| Shopping | 10% of income (cap) |
+| Utilities | 8% of income (cap) |
+| Entertainment | 5% of income (cap) |
+| Savings | at least 15% of income (floor) |
+
+---
+
+## `data/budget_status.csv` — 252 rows
+
+One row per user per month per category (12 × 3 × 7). Zero actual spend is
+included explicitly so every category is evaluated.
+
+| Column | Description |
+|---|---|
+| `user_id`, `month`, `category`, `goal_type` | Keys |
+| `actual_usd` | Actual spend/savings from `transactions_usd.csv` |
+| `monthly_limit_usd` | Budget from `budgets.csv` |
+| `variance_usd` | Favourable direction: headroom for caps, surplus for floors. **Negative = breach** |
+| `utilization_pct` | `actual / limit × 100`, rounded to 1 dp |
+| `status` | `under`, `near`, or `over` |
+
+**Thresholds**
+- Cap: `over` when actual > limit; `near` when actual ≥ 90% of limit.
+- Floor: `over` when actual < limit; `near` when actual < 110% of limit.
+- `status == "over"` always means a violation, regardless of goal type.
+
+---
+
+## `data/alerts.csv` — 51 rows
+
+| Column | Description |
+|---|---|
+| `alert_id` | Sequential (`ALERT0001`, …) |
+| `user_id`, `month` | Where the alert happened |
+| `alert_type` | `category_over`, `savings_goal_missed`, `month_overspent` |
+| `category` | Category involved, or `ALL` for a month alert |
+| `severity` | `critical` if variance ≤ −25% of limit, otherwise `warning` |
+| `actual_usd`, `limit_usd`, `variance_usd` | Supporting numbers |
+| `message` | Human-readable explanation |
+
+Month-level alerts come from `monthly_summary.overspent` and are always
+`critical`. All alerts are deterministic and regenerate from the CSVs.
