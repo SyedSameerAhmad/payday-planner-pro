@@ -1,0 +1,16 @@
+month,currency,units_per_usd,usd_per_unit,source,rate_type,observations
+2026-09,USD,1.0,1.0,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,1
+2026-09,AUD,1.404227,0.71213544,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-09,CAD,1.396132,0.71626474,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-09,EUR,0.868630,1.15123816,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-09,GBP,0.745392,1.34157630,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-10,USD,1.0,1.0,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,1
+2026-10,AUD,1.431232,0.69869883,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-10,CAD,1.414014,0.70720676,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-10,EUR,0.892740,1.12014696,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-10,GBP,0.752412,1.32905860,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,22
+2026-11,USD,1.0,1.0,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,1
+2026-11,AUD,1.474481,0.67820476,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,21
+2026-11,CAD,1.419452,0.70449704,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,21
+2026-11,EUR,0.903968,1.10623432,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,21
+2026-11,GBP,0.755106,1.32431788,ECB via frankfurter.dev,monthly_mean_of_daily_reference_rates,21

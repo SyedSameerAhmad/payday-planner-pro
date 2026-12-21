@@ -42,6 +42,31 @@ INCOME_CATEGORY = "Salary"
 # Rough purchasing-power scale from USD to each local currency.
 CURRENCY_SCALE = {"USD": 1.0, "CAD": 1.35, "GBP": 0.8, "AUD": 1.52, "EUR": 0.93}
 
+# Rent is much more expensive in a few of these cities; the base ratio alone
+# understates them (especially London and New York).
+CITY_RENT_MULTIPLIER = {
+    "Austin": 1.0,
+    "Seattle": 1.25,
+    "New York": 1.7,
+    "Toronto": 1.2,
+    "Vancouver": 1.3,
+    "London": 1.8,
+    "Manchester": 1.05,
+    "Edinburgh": 1.1,
+    "Sydney": 1.35,
+    "Melbourne": 1.15,
+    "Berlin": 1.1,
+    "Munich": 1.2,
+}
+
+# A few deliberately difficult months, so a budgeting tool has overspends to flag.
+# Keys: (user_id, (year, month)); values: (description, category, low USD, high USD).
+OVERSPEND_EVENTS = {
+    ("U004", (2026, 10)): ("Car repair", "Transport", 1_800, 3_200),
+    ("U006", (2026, 11)): ("Laptop replacement", "Shopping", 1_400, 2_200),
+    ("U009", (2026, 9)): ("Holiday trip", "Entertainment", 2_000, 3_000),
+}
+
 # user_id, name, email, city, country, currency, monthly income in USD
 USERS = [
     ("U001", "Ava Thompson", "ava.thompson@example.com", "Austin", "United States", "USD", 4_800),
@@ -122,12 +147,15 @@ def build_transactions() -> list[dict]:
     rows: list[dict] = []
     txn_no = 0
 
-    for user_id, _, _, _, _, currency, income_usd in USERS:
+    for user_id, _, _, city, _, currency, income_usd in USERS:
         money = Money(currency)
         income = round(income_usd * CURRENCY_SCALE[currency])
 
-        # Rent is roughly a quarter to a third of monthly income.
-        rent_base = income * rng.uniform(0.24, 0.34)
+        # Rent is roughly a quarter to a third of income, adjusted by city.
+        rent_base = min(
+            income * 0.45,  # cap rent burden at 45% of net income
+            income * rng.uniform(0.24, 0.34) * CITY_RENT_MULTIPLIER[city],
+        )
 
         for year, month in MONTHS:
             days = month_days(year, month)
@@ -143,7 +171,10 @@ def build_transactions() -> list[dict]:
                     days[0],
                     "Rent",
                     "Monthly rent",
-                    max(1, int(round(rent_base * rng.uniform(0.97, 1.03)))),
+                    min(
+                        int(income * 0.45),  # cap applies after jitter too
+                        max(1, int(round(rent_base * rng.uniform(0.97, 1.03)))),
+                    ),
                     "bank_transfer",
                 )
             )
@@ -186,6 +217,20 @@ def build_transactions() -> list[dict]:
                         category,
                         label,
                         money.amount(low, high, rng=rng),
+                        rng.choice(PAYMENT_METHODS),
+                    )
+                )
+
+            # Occasional one-off purchase can push a user over budget.
+            event = OVERSPEND_EVENTS.get((user_id, (year, month)))
+            if event:
+                label, category, low_usd, high_usd = event
+                monthly.append(
+                    (
+                        rng.choice(days),
+                        category,
+                        label,
+                        money.amount(low_usd, high_usd, 0.05, rng),
                         rng.choice(PAYMENT_METHODS),
                     )
                 )

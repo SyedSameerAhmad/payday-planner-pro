@@ -1,4 +1,6 @@
+-e .
 pandas>=3.0
 numpy>=2.0
 pytest>=8.0
 ruff>=0.6
+matplotlib>=3.8

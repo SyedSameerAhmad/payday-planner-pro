@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Personal-finance analytics toolkit with a synthetic multi-currency dataset."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Sameer" }]
 dependencies = [
     "pandas>=3.0",
@@ -24,6 +24,7 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 100
@@ -34,4 +35,5 @@ exclude = [".venv", "data"]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.setuptools]
-packages = []
+package-dir = { "" = "src" }
+packages = ["payday"]

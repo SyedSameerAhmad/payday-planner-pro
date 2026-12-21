@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: help setup data test lint fmt check clean
+.PHONY: help setup data fx eda test lint fmt check clean
 
 help:  ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
@@ -10,8 +10,14 @@ setup:  ## Create virtualenv and install dependencies
 	.venv/bin/pip install --upgrade pip
 	.venv/bin/pip install -r requirements.txt
 
-data:  ## Regenerate the sample dataset
+data:  ## Regenerate local-currency CSVs
 	$(PYTHON) scripts/generate_sample_data.py
+
+fx: data  ## Regenerate USD data and monthly summary
+	$(PYTHON) scripts/prepare_analysis_data.py
+
+eda: fx  ## Regenerate charts and EDA report
+	$(PYTHON) scripts/eda_report.py
 
 test:  ## Run the test suite
 	pytest -q

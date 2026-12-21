@@ -67,6 +67,63 @@ money moves. Amounts are in each user's local currency — see the warnings belo
 - Rent is paid on the 1st; salary on the 25th (or the last day in February).
 - Savings transfers occur the day after payday.
 
-> ⚠️ **Do not sum `amount` across users or currencies.** USD, GBP, CAD, AUD, and
-> EUR are different units of value. Convert to a single currency with an FX
-> table before any cross-user aggregation (planned for Week 2).
+- Rent uses city multipliers (e.g. London ×1.8, New York ×1.7) and is capped at
+  45% of net income.
+- Three user-months contain a deliberate one-off overspend (car repair, laptop,
+  holiday) so budget alerts have something to catch.
+
+---
+
+## `data/fx_rates.csv` — 15 rows
+
+One row per month per currency, including USD.
+
+| Column | Type | Description | Example |
+|---|---|---|---|
+| `month` | string | `YYYY-MM` | `2026-09` |
+| `currency` | string | `USD`, `GBP`, `CAD`, `AUD`, `EUR` | `GBP` |
+| `units_per_usd` | float | Local currency units per 1 USD | `0.745392` |
+| `usd_per_unit` | float | Reciprocal of `units_per_usd` | `1.34157630` |
+| `source` | string | Where the rate came from | `ECB via frankfurter.dev` |
+| `rate_type` | string | Aggregation method | `monthly_mean_of_daily_reference_rates` |
+| `observations` | integer | Number of business days averaged | `22` |
+
+The raw daily ECB rates are kept in `data/reference/fx_ecb_daily_2026-09_2026-11.json`.
+
+> **Conversion rule:** `amount_usd = amount_local / units_per_usd`.
+> The rate is chosen by the transaction's **month**, not its exact day. This is
+> deterministic and avoids inventing an intraday rate for fictional data.
+
+---
+
+## `data/transactions_usd.csv` — 507 rows
+
+Exactly `transactions.csv` plus three columns:
+
+| Column | Type | Description |
+|---|---|---|
+| `month` | string | `YYYY-MM` derived from `date` |
+| `fx_units_per_usd` | float | Rate used for this row (audit trail) |
+| `amount_usd` | float | Converted amount, rounded to cents |
+
+---
+
+## `data/monthly_summary.csv` — 36 rows
+
+One row per user per month (12 users × 3 months).
+
+| Column | Description |
+|---|---|
+| `user_id`, `month`, `country`, `city`, `currency` | User and period keys |
+| `income_usd` | Monthly salary converted to USD |
+| `spend_usd` | Expense categories excluding Savings, in USD |
+| `savings_usd` | Savings transfer, in USD |
+| `outflow_usd` | `spend_usd + savings_usd` |
+| `net_usd` | `income_usd - outflow_usd` |
+| `rent_usd`, `food_usd` | Selected category totals for convenience |
+| `rent_pct_of_income` | `rent_usd / income_usd × 100`, rounded to 1 dp |
+| `savings_rate_pct` | `savings_usd / income_usd × 100`, rounded to 1 dp |
+| `overspent` | Boolean: `net_usd < 0` |
+
+> ⚠️ Never aggregate the raw `amount` column across currencies. Use
+> `amount_usd` from `transactions_usd.csv` or the prebuilt summary table.
