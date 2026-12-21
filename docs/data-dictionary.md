@@ -130,31 +130,95 @@ One row per user per month (12 users × 3 months).
 
 ---
 
+## `data/budget_config.json` — saved user configuration
+
+The persisted, customizable budget configuration. Defaults live in
+`payday.budget.DEFAULT_CONFIG`; this file overrides them.
+
+```json
+{
+  "version": 1,
+  "shares": {
+    "Rent": 0.35,
+    "Food": 0.17,
+    "Transport": 0.10,
+    "Shopping": 0.10,
+    "Utilities": 0.08,
+    "Entertainment": 0.05,
+    "Savings": 0.15
+  },
+  "thresholds": {
+    "near_cap_pct": 0.90,
+    "floor_buffer_pct": 1.10,
+    "rent_affordability_pct": 35.0,
+    "severity": {
+      "near": "warning",
+      "category_over": "high",
+      "savings_goal_missed": "warning",
+      "month_overspent": "critical",
+      "rent_affordability": "high"
+    }
+  },
+  "overrides": {
+    "U001": {
+      "shares": {"Food": 0.20},
+      "limits_usd": {"Shopping": 300.0}
+    },
+    "U005": {"shares": {"Savings": 0.25}}
+  }
+}
+```
+
+- `shares` are the default income allocations; their sum is **100%**.
+- `overrides.<user>.shares` changes that user's percentages (including the
+  Savings goal).
+- `overrides.<user>.limits_usd` sets an explicit monthly dollar limit, which
+  takes precedence over the share.
+- `thresholds` controls `near`/`over` cutoffs, the rent affordability line, and
+  alert severities.
+
+Edit it with `scripts/manage_budget_config.py` or directly as JSON, then run
+`make budget` to regenerate all outputs.
+
+> **Meaning of the percentages:** the six spending categories are **maximum
+> caps**, not required allocations. Savings is a **minimum floor**. They sum to
+> 100% so the default is a fully allocated plan, but unspent cap headroom does
+> not have to be spent.
+
+---
+
 ## `data/budgets.csv` — 84 rows
 
 One row per user (12) per category (7). Limits are monthly, in USD, derived
-from each user's mean `income_usd` in `monthly_summary.csv`.
+from each user's mean `income_usd` in `monthly_summary.csv` and the saved
+configuration.
 
 | Column | Description | Example |
 |---|---|---|
 | `user_id` | User key | `U001` |
 | `category` | One of the 7 categories | `Food` |
 | `goal_type` | `cap` (max spend) or `floor` (min savings) | `cap` |
-| `monthly_limit_usd` | Monthly limit, rounded to cents | `864.00` |
-| `rule` | How the limit was derived | `18% of net income` |
-| `source` | Data the limit was derived from | `monthly_summary.csv (mean income_usd)` |
+| `monthly_limit_usd` | Monthly limit, rounded to cents | `816.00` |
+| `rule` | How the limit was derived | `17% of net income` |
+| `source` | Where the limit came from | `budget_config.json (income share)` |
 
-### Category rules
+### Default category rules
 
 | Category | Rule |
 |---|---|
-| Rent | min(35% of income, observed average rent × 1.03) |
-| Food | 18% of income (cap) |
+| Rent | 35% of income — **recommended rent budget only** |
+| Food | 17% of income (cap) |
 | Transport | 10% of income (cap) |
 | Shopping | 10% of income (cap) |
 | Utilities | 8% of income (cap) |
 | Entertainment | 5% of income (cap) |
 | Savings | at least 15% of income (floor) |
+
+> Rent affordability is **not** folded into the rent budget. Actual rent as a
+> percentage of income is measured separately and produces a
+> `rent_affordability` alert when it exceeds the configured threshold (35% by
+> default). This keeps an affordability concern distinct from a spending
+> violation.
 
 ---
 
@@ -168,28 +232,41 @@ included explicitly so every category is evaluated.
 | `user_id`, `month`, `category`, `goal_type` | Keys |
 | `actual_usd` | Actual spend/savings from `transactions_usd.csv` |
 | `monthly_limit_usd` | Budget from `budgets.csv` |
+| `remaining_usd` | **Budget limit − actual spending.** Negative for a cap means overspent; positive for a floor means still needed for the goal |
 | `variance_usd` | Favourable direction: headroom for caps, surplus for floors. **Negative = breach** |
 | `utilization_pct` | `actual / limit × 100`, rounded to 1 dp |
 | `status` | `under`, `near`, or `over` |
 
-**Thresholds**
+**Thresholds** (configurable in `budget_config.json`)
 - Cap: `over` when actual > limit; `near` when actual ≥ 90% of limit.
 - Floor: `over` when actual < limit; `near` when actual < 110% of limit.
 - `status == "over"` always means a violation, regardless of goal type.
 
 ---
 
-## `data/alerts.csv` — 51 rows
+## `data/alerts.csv` — 66 rows
 
 | Column | Description |
 |---|---|
 | `alert_id` | Sequential (`ALERT0001`, …) |
 | `user_id`, `month` | Where the alert happened |
-| `alert_type` | `category_over`, `savings_goal_missed`, `month_overspent` |
+| `alert_type` | `budget_near_limit`, `category_over`, `savings_goal_missed`, `rent_affordability`, `month_overspent` |
 | `category` | Category involved, or `ALL` for a month alert |
-| `severity` | `critical` if variance ≤ −25% of limit, otherwise `warning` |
+| `severity` | `warning` / `high` / `critical` per the configurable severity map |
 | `actual_usd`, `limit_usd`, `variance_usd` | Supporting numbers |
 | `message` | Human-readable explanation |
+| `recommendation` | Explainable next step derived from actual numbers |
 
-Month-level alerts come from `monthly_summary.overspent` and are always
-`critical`. All alerts are deterministic and regenerate from the CSVs.
+### Severity rules
+
+| Event | Severity |
+|---|---|
+| Spending reaches 90% of a cap | `warning` |
+| Spending exceeds a cap | `high` |
+| Monthly net becomes negative | `critical` |
+| Savings goal missed | `warning` |
+| Rent above 35% of income | `high` |
+
+`rent_affordability` alerts replace `category_over` alerts for rent: a high
+rent-to-income ratio is an affordability concern, not a spending violation.
+All alerts are deterministic and regenerate from the CSVs.

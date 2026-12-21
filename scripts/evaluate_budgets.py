@@ -13,18 +13,19 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from payday.budget import build_alerts, evaluate, load_budgets  # noqa: E402
+from payday.budget import build_alerts, evaluate, load_budgets, load_config  # noqa: E402
 
 DATA = ROOT / "data"
 
 
 def main() -> None:
+    config = load_config()
     budgets = load_budgets()
     transactions = pd.read_csv(DATA / "transactions_usd.csv", parse_dates=["date"])
     summary = pd.read_csv(DATA / "monthly_summary.csv", dtype={"month": str})
 
-    status = evaluate(transactions, budgets, summary)
-    alerts = build_alerts(status, summary)
+    status = evaluate(transactions, budgets, summary, config)
+    alerts = build_alerts(status, summary, config)
     status.to_csv(DATA / "budget_status.csv", index=False)
     alerts.to_csv(DATA / "alerts.csv", index=False)
 

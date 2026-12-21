@@ -1,52 +1,67 @@
-alert_id,user_id,month,alert_type,category,severity,actual_usd,limit_usd,variance_usd,message
-ALERT0001,U001,2026-09,savings_goal_missed,Savings,warning,665.0,720.0,-55.0,Savings goal missed: 665.00 saved vs 720.00 target (55.00 short)
-ALERT0002,U001,2026-10,savings_goal_missed,Savings,warning,718.0,720.0,-2.0,Savings goal missed: 718.00 saved vs 720.00 target (2.00 short)
-ALERT0003,U001,2026-11,savings_goal_missed,Savings,warning,614.0,720.0,-106.0,Savings goal missed: 614.00 saved vs 720.00 target (106.00 short)
-ALERT0004,U002,2026-09,savings_goal_missed,Savings,critical,551.0,930.0,-379.0,Savings goal missed: 551.00 saved vs 930.00 target (379.00 short)
-ALERT0005,U002,2026-11,savings_goal_missed,Savings,warning,873.0,930.0,-57.0,Savings goal missed: 873.00 saved vs 930.00 target (57.00 short)
-ALERT0006,U003,2026-09,savings_goal_missed,Savings,warning,454.11,588.91,-134.8,Savings goal missed: 454.11 saved vs 588.91 target (134.80 short)
-ALERT0007,U003,2026-10,savings_goal_missed,Savings,warning,501.41,588.91,-87.5,Savings goal missed: 501.41 saved vs 588.91 target (87.50 short)
-ALERT0008,U004,2026-09,category_over,Rent,warning,1453.3,1206.56,-246.74,"Rent spend 1,453.30 exceeded limit 1,206.56 by 246.74"
-ALERT0009,U004,2026-09,savings_goal_missed,Savings,warning,465.57,517.1,-51.53,Savings goal missed: 465.57 saved vs 517.10 target (51.53 short)
-ALERT0010,U004,2026-10,category_over,Rent,warning,1420.07,1206.56,-213.51,"Rent spend 1,420.07 exceeded limit 1,206.56 by 213.51"
-ALERT0011,U004,2026-10,category_over,Transport,critical,2603.23,344.73,-2258.5,"Transport spend 2,603.23 exceeded limit 344.73 by 2,258.50"
-ALERT0012,U004,2026-10,month_overspent,ALL,critical,5406.59,3437.02,-1969.57,"Total outflow 5,406.59 exceeded income 3,437.02 by 1,969.57"
-ALERT0013,U004,2026-11,category_over,Rent,warning,1426.61,1206.56,-220.05,"Rent spend 1,426.61 exceeded limit 1,206.56 by 220.05"
-ALERT0014,U005,2026-09,category_over,Food,warning,723.12,651.98,-71.14,Food spend 723.12 exceeded limit 651.98 by 71.14
-ALERT0015,U005,2026-09,category_over,Rent,warning,1564.28,1267.73,-296.55,"Rent spend 1,564.28 exceeded limit 1,267.73 by 296.55"
-ALERT0016,U005,2026-09,savings_goal_missed,Savings,critical,391.74,543.31,-151.57,Savings goal missed: 391.74 saved vs 543.31 target (151.57 short)
-ALERT0017,U005,2026-10,category_over,Rent,critical,1608.16,1267.73,-340.43,"Rent spend 1,608.16 exceeded limit 1,267.73 by 340.43"
-ALERT0018,U005,2026-10,savings_goal_missed,Savings,warning,538.27,543.31,-5.04,Savings goal missed: 538.27 saved vs 543.31 target (5.04 short)
-ALERT0019,U005,2026-11,category_over,Rent,critical,1598.45,1267.73,-330.72,"Rent spend 1,598.45 exceeded limit 1,267.73 by 330.72"
-ALERT0020,U005,2026-11,savings_goal_missed,Savings,warning,523.11,543.31,-20.2,Savings goal missed: 523.11 saved vs 543.31 target (20.20 short)
-ALERT0021,U006,2026-09,category_over,Food,critical,634.56,498.57,-135.99,Food spend 634.56 exceeded limit 498.57 by 135.99
-ALERT0022,U006,2026-09,category_over,Rent,warning,813.0,807.96,-5.04,Rent spend 813.00 exceeded limit 807.96 by 5.04
-ALERT0023,U006,2026-10,savings_goal_missed,Savings,critical,192.71,415.48,-222.77,Savings goal missed: 192.71 saved vs 415.48 target (222.77 short)
-ALERT0024,U006,2026-11,category_over,Food,warning,533.69,498.57,-35.12,Food spend 533.69 exceeded limit 498.57 by 35.12
-ALERT0025,U006,2026-11,category_over,Shopping,critical,2383.77,276.98,-2106.79,"Shopping spend 2,383.77 exceeded limit 276.98 by 2,106.79"
-ALERT0026,U006,2026-11,category_over,Utilities,critical,300.63,221.59,-79.04,Utilities spend 300.63 exceeded limit 221.59 by 79.04
-ALERT0027,U006,2026-11,month_overspent,ALL,critical,4412.62,2754.58,-1658.04,"Total outflow 4,412.62 exceeded income 2,754.58 by 1,658.04"
-ALERT0028,U006,2026-11,savings_goal_missed,Savings,warning,395.97,415.48,-19.51,Savings goal missed: 395.97 saved vs 415.48 target (19.51 short)
-ALERT0029,U007,2026-10,savings_goal_missed,Savings,critical,514.35,687.13,-172.78,Savings goal missed: 514.35 saved vs 687.13 target (172.78 short)
-ALERT0030,U007,2026-11,savings_goal_missed,Savings,critical,378.75,687.13,-308.38,Savings goal missed: 378.75 saved vs 687.13 target (308.38 short)
-ALERT0031,U008,2026-09,category_over,Rent,warning,1981.16,1889.33,-91.83,"Rent spend 1,981.16 exceeded limit 1,889.33 by 91.83"
-ALERT0032,U008,2026-10,category_over,Rent,warning,2023.43,1889.33,-134.1,"Rent spend 2,023.43 exceeded limit 1,889.33 by 134.10"
-ALERT0033,U008,2026-11,category_over,Rent,warning,1927.46,1889.33,-38.13,"Rent spend 1,927.46 exceeded limit 1,889.33 by 38.13"
-ALERT0034,U009,2026-09,category_over,Entertainment,critical,3153.33,206.4,-2946.93,"Entertainment spend 3,153.33 exceeded limit 206.40 by 2,946.93"
-ALERT0035,U009,2026-09,category_over,Rent,warning,1491.92,1444.78,-47.14,"Rent spend 1,491.92 exceeded limit 1,444.78 by 47.14"
-ALERT0036,U009,2026-09,month_overspent,ALL,critical,6481.14,4221.54,-2259.6,"Total outflow 6,481.14 exceeded income 4,221.54 by 2,259.60"
-ALERT0037,U010,2026-09,category_over,Rent,warning,998.12,985.86,-12.26,Rent spend 998.12 exceeded limit 985.86 by 12.26
-ALERT0038,U010,2026-09,savings_goal_missed,Savings,critical,324.65,502.59,-177.94,Savings goal missed: 324.65 saved vs 502.59 target (177.94 short)
-ALERT0039,U010,2026-10,savings_goal_missed,Savings,critical,331.56,502.59,-171.03,Savings goal missed: 331.56 saved vs 502.59 target (171.03 short)
-ALERT0040,U010,2026-11,category_over,Utilities,warning,271.03,268.05,-2.98,Utilities spend 271.03 exceeded limit 268.05 by 2.98
-ALERT0041,U011,2026-09,category_over,Rent,warning,1795.93,1685.77,-110.16,"Rent spend 1,795.93 exceeded limit 1,685.77 by 110.16"
-ALERT0042,U011,2026-09,savings_goal_missed,Savings,warning,581.38,722.47,-141.09,Savings goal missed: 581.38 saved vs 722.47 target (141.09 short)
-ALERT0043,U011,2026-10,category_over,Rent,warning,1742.95,1685.77,-57.18,"Rent spend 1,742.95 exceeded limit 1,685.77 by 57.18"
-ALERT0044,U011,2026-10,savings_goal_missed,Savings,critical,453.66,722.47,-268.81,Savings goal missed: 453.66 saved vs 722.47 target (268.81 short)
-ALERT0045,U011,2026-11,category_over,Rent,warning,1769.97,1685.77,-84.2,"Rent spend 1,769.97 exceeded limit 1,685.77 by 84.20"
-ALERT0046,U011,2026-11,savings_goal_missed,Savings,warning,586.3,722.47,-136.17,Savings goal missed: 586.30 saved vs 722.47 target (136.17 short)
-ALERT0047,U012,2026-09,category_over,Rent,critical,3298.0,2590.0,-708.0,"Rent spend 3,298.00 exceeded limit 2,590.00 by 708.00"
-ALERT0048,U012,2026-09,savings_goal_missed,Savings,critical,683.0,1110.0,-427.0,"Savings goal missed: 683.00 saved vs 1,110.00 target (427.00 short)"
-ALERT0049,U012,2026-10,category_over,Rent,critical,3330.0,2590.0,-740.0,"Rent spend 3,330.00 exceeded limit 2,590.00 by 740.00"
-ALERT0050,U012,2026-10,savings_goal_missed,Savings,warning,979.0,1110.0,-131.0,"Savings goal missed: 979.00 saved vs 1,110.00 target (131.00 short)"
-ALERT0051,U012,2026-11,category_over,Rent,critical,3267.0,2590.0,-677.0,"Rent spend 3,267.00 exceeded limit 2,590.00 by 677.00"
+alert_id,user_id,month,alert_type,category,severity,actual_usd,limit_usd,variance_usd,message,recommendation
+ALERT0001,U001,2026-09,savings_goal_missed,Savings,warning,665.0,720.0,-55.0,Savings goal missed: 665.00 saved vs 720.00 target (-55.00 short),Your savings goal was missed by -55.00. Consider setting aside -55.00 next month.
+ALERT0002,U001,2026-10,savings_goal_missed,Savings,warning,718.0,720.0,-2.0,Savings goal missed: 718.00 saved vs 720.00 target (-2.00 short),Your savings goal was missed by -2.00. Consider setting aside -2.00 next month.
+ALERT0003,U001,2026-11,savings_goal_missed,Savings,warning,614.0,720.0,-106.0,Savings goal missed: 614.00 saved vs 720.00 target (-106.00 short),Your savings goal was missed by -106.00. Consider setting aside -106.00 next month.
+ALERT0004,U002,2026-09,budget_near_limit,Rent,warning,2014.0,2170.0,156.0,"Rent spending reached 92.8% of its 2,170.00 limit",Rent spending is approaching its limit. You have 156.00 remaining.
+ALERT0005,U002,2026-09,savings_goal_missed,Savings,warning,551.0,930.0,-379.0,Savings goal missed: 551.00 saved vs 930.00 target (-379.00 short),Your savings goal was missed by -379.00. Consider setting aside -379.00 next month.
+ALERT0006,U002,2026-10,budget_near_limit,Rent,warning,2086.0,2170.0,84.0,"Rent spending reached 96.1% of its 2,170.00 limit",Rent spending is approaching its limit. You have 84.00 remaining.
+ALERT0007,U002,2026-11,budget_near_limit,Rent,warning,2075.0,2170.0,95.0,"Rent spending reached 95.6% of its 2,170.00 limit",Rent spending is approaching its limit. You have 95.00 remaining.
+ALERT0008,U002,2026-11,savings_goal_missed,Savings,warning,873.0,930.0,-57.0,Savings goal missed: 873.00 saved vs 930.00 target (-57.00 short),Your savings goal was missed by -57.00. Consider setting aside -57.00 next month.
+ALERT0009,U003,2026-09,budget_near_limit,Food,warning,606.68,667.44,60.76,Food spending reached 90.9% of its 667.44 limit,Food spending is approaching its limit. You have 60.76 remaining.
+ALERT0010,U003,2026-09,savings_goal_missed,Savings,warning,454.11,588.92,-134.81,Savings goal missed: 454.11 saved vs 588.92 target (-134.81 short),Your savings goal was missed by -134.81. Consider setting aside -134.81 next month.
+ALERT0011,U003,2026-10,savings_goal_missed,Savings,warning,501.41,588.92,-87.51,Savings goal missed: 501.41 saved vs 588.92 target (-87.51 short),Your savings goal was missed by -87.51. Consider setting aside -87.51 next month.
+ALERT0012,U004,2026-09,category_over,Food,high,594.5,586.04,-8.46,Food spend 594.50 exceeded limit 586.04 by 8.46,Food exceeded its budget by 8.46. Consider reducing next month's food allocation.
+ALERT0013,U004,2026-09,rent_affordability,Rent,high,1453.3,1218.37,-234.93,"Rent takes up 41.7% of income, above the 35% guideline",Your rent takes up 41.7% of your income. Consider reviewing your housing costs.
+ALERT0014,U004,2026-09,savings_goal_missed,Savings,warning,465.57,517.1,-51.53,Savings goal missed: 465.57 saved vs 517.10 target (-51.53 short),Your savings goal was missed by -51.53. Consider setting aside -51.53 next month.
+ALERT0015,U004,2026-10,budget_near_limit,Utilities,warning,253.18,275.78,22.6,Utilities spending reached 91.8% of its 275.78 limit,Utilities spending is approaching its limit. You have 22.60 remaining.
+ALERT0016,U004,2026-10,category_over,Transport,high,2603.23,344.73,-2258.5,"Transport spend 2,603.23 exceeded limit 344.73 by 2,258.50","Transport exceeded its budget by 2,258.50. Consider reducing next month's transport allocation."
+ALERT0017,U004,2026-10,month_overspent,ALL,critical,5406.59,3437.02,-1969.57,"Total outflow 5,406.59 exceeded income 3,437.02 by 1,969.57","Spending exceeded income by 1,969.57. Review discretionary categories to bring spending down."
+ALERT0018,U004,2026-10,rent_affordability,Rent,high,1420.07,1202.96,-217.11,"Rent takes up 41.3% of income, above the 35% guideline",Your rent takes up 41.3% of your income. Consider reviewing your housing costs.
+ALERT0019,U004,2026-11,budget_near_limit,Food,warning,541.76,586.04,44.28,Food spending reached 92.4% of its 586.04 limit,Food spending is approaching its limit. You have 44.28 remaining.
+ALERT0020,U004,2026-11,rent_affordability,Rent,high,1426.61,1198.35,-228.26,"Rent takes up 41.7% of income, above the 35% guideline",Your rent takes up 41.7% of your income. Consider reviewing your housing costs.
+ALERT0021,U005,2026-09,category_over,Food,high,723.12,615.76,-107.36,Food spend 723.12 exceeded limit 615.76 by 107.36,Food exceeded its budget by 107.36. Consider reducing next month's food allocation.
+ALERT0022,U005,2026-09,rent_affordability,Rent,high,1564.28,1277.18,-287.1,"Rent takes up 42.9% of income, above the 35% guideline",Your rent takes up 42.9% of your income. Consider reviewing your housing costs.
+ALERT0023,U005,2026-09,savings_goal_missed,Savings,warning,391.74,543.31,-151.57,Savings goal missed: 391.74 saved vs 543.31 target (-151.57 short),Your savings goal was missed by -151.57. Consider setting aside -151.57 next month.
+ALERT0024,U005,2026-10,budget_near_limit,Food,warning,575.48,615.76,40.28,Food spending reached 93.5% of its 615.76 limit,Food spending is approaching its limit. You have 40.28 remaining.
+ALERT0025,U005,2026-10,rent_affordability,Rent,high,1608.16,1265.26,-342.9,"Rent takes up 44.5% of income, above the 35% guideline",Your rent takes up 44.5% of your income. Consider reviewing your housing costs.
+ALERT0026,U005,2026-10,savings_goal_missed,Savings,warning,538.27,543.31,-5.04,Savings goal missed: 538.27 saved vs 543.31 target (-5.04 short),Your savings goal was missed by -5.04. Consider setting aside -5.04 next month.
+ALERT0027,U005,2026-11,category_over,Food,high,638.33,615.76,-22.57,Food spend 638.33 exceeded limit 615.76 by 22.57,Food exceeded its budget by 22.57. Consider reducing next month's food allocation.
+ALERT0028,U005,2026-11,rent_affordability,Rent,high,1598.45,1260.75,-337.7,"Rent takes up 44.4% of income, above the 35% guideline",Your rent takes up 44.4% of your income. Consider reviewing your housing costs.
+ALERT0029,U005,2026-11,savings_goal_missed,Savings,warning,523.11,543.31,-20.2,Savings goal missed: 523.11 saved vs 543.31 target (-20.20 short),Your savings goal was missed by -20.20. Consider setting aside -20.20 next month.
+ALERT0030,U006,2026-09,budget_near_limit,Utilities,warning,220.01,221.59,1.58,Utilities spending reached 99.3% of its 221.59 limit,Utilities spending is approaching its limit. You have 1.58 remaining.
+ALERT0031,U006,2026-09,category_over,Food,high,634.56,470.87,-163.69,Food spend 634.56 exceeded limit 470.87 by 163.69,Food exceeded its budget by 163.69. Consider reducing next month's food allocation.
+ALERT0032,U006,2026-10,budget_near_limit,Utilities,warning,217.96,221.59,3.63,Utilities spending reached 98.4% of its 221.59 limit,Utilities spending is approaching its limit. You have 3.63 remaining.
+ALERT0033,U006,2026-10,category_over,Food,high,489.1,470.87,-18.23,Food spend 489.10 exceeded limit 470.87 by 18.23,Food exceeded its budget by 18.23. Consider reducing next month's food allocation.
+ALERT0034,U006,2026-10,savings_goal_missed,Savings,warning,192.71,415.48,-222.77,Savings goal missed: 192.71 saved vs 415.48 target (-222.77 short),Your savings goal was missed by -222.77. Consider setting aside -222.77 next month.
+ALERT0035,U006,2026-11,category_over,Food,high,533.69,470.87,-62.82,Food spend 533.69 exceeded limit 470.87 by 62.82,Food exceeded its budget by 62.82. Consider reducing next month's food allocation.
+ALERT0036,U006,2026-11,category_over,Shopping,high,2383.77,276.98,-2106.79,"Shopping spend 2,383.77 exceeded limit 276.98 by 2,106.79","Shopping exceeded its budget by 2,106.79. Consider reducing next month's shopping allocation."
+ALERT0037,U006,2026-11,category_over,Utilities,high,300.63,221.59,-79.04,Utilities spend 300.63 exceeded limit 221.59 by 79.04,Utilities exceeded its budget by 79.04. Consider reducing next month's utilities allocation.
+ALERT0038,U006,2026-11,month_overspent,ALL,critical,4412.62,2754.58,-1658.04,"Total outflow 4,412.62 exceeded income 2,754.58 by 1,658.04","Spending exceeded income by 1,658.04. Review discretionary categories to bring spending down."
+ALERT0039,U006,2026-11,savings_goal_missed,Savings,warning,395.97,415.48,-19.51,Savings goal missed: 395.97 saved vs 415.48 target (-19.51 short),Your savings goal was missed by -19.51. Consider setting aside -19.51 next month.
+ALERT0040,U007,2026-10,savings_goal_missed,Savings,warning,514.35,687.13,-172.78,Savings goal missed: 514.35 saved vs 687.13 target (-172.78 short),Your savings goal was missed by -172.78. Consider setting aside -172.78 next month.
+ALERT0041,U007,2026-11,savings_goal_missed,Savings,warning,378.75,687.13,-308.38,Savings goal missed: 378.75 saved vs 687.13 target (-308.38 short),Your savings goal was missed by -308.38. Consider setting aside -308.38 next month.
+ALERT0042,U008,2026-09,rent_affordability,Rent,high,1981.16,1932.16,-49.0,"Rent takes up 35.9% of income, above the 35% guideline",Your rent takes up 35.9% of your income. Consider reviewing your housing costs.
+ALERT0043,U008,2026-10,rent_affordability,Rent,high,2023.43,1895.71,-127.72,"Rent takes up 37.4% of income, above the 35% guideline",Your rent takes up 37.4% of your income. Consider reviewing your housing costs.
+ALERT0044,U008,2026-11,rent_affordability,Rent,high,1927.46,1840.1,-87.36,"Rent takes up 36.7% of income, above the 35% guideline",Your rent takes up 36.7% of your income. Consider reviewing your housing costs.
+ALERT0045,U009,2026-09,category_over,Entertainment,high,3153.33,206.4,-2946.93,"Entertainment spend 3,153.33 exceeded limit 206.40 by 2,946.93","Entertainment exceeded its budget by 2,946.93. Consider reducing next month's entertainment allocation."
+ALERT0046,U009,2026-09,month_overspent,ALL,critical,6481.14,4221.54,-2259.6,"Total outflow 6,481.14 exceeded income 4,221.54 by 2,259.60","Spending exceeded income by 2,259.60. Review discretionary categories to bring spending down."
+ALERT0047,U009,2026-09,rent_affordability,Rent,high,1491.92,1477.54,-14.38,"Rent takes up 35.3% of income, above the 35% guideline",Your rent takes up 35.3% of your income. Consider reviewing your housing costs.
+ALERT0048,U009,2026-10,budget_near_limit,Rent,warning,1423.25,1444.78,21.53,"Rent spending reached 98.5% of its 1,444.78 limit",Rent spending is approaching its limit. You have 21.53 remaining.
+ALERT0049,U009,2026-11,budget_near_limit,Rent,warning,1418.13,1444.78,26.65,"Rent spending reached 98.2% of its 1,444.78 limit",Rent spending is approaching its limit. You have 26.65 remaining.
+ALERT0050,U009,2026-11,rent_affordability,Rent,high,1418.13,1407.14,-10.99,"Rent takes up 35.3% of income, above the 35% guideline",Your rent takes up 35.3% of your income. Consider reviewing your housing costs.
+ALERT0051,U010,2026-09,savings_goal_missed,Savings,warning,324.65,502.59,-177.94,Savings goal missed: 324.65 saved vs 502.59 target (-177.94 short),Your savings goal was missed by -177.94. Consider setting aside -177.94 next month.
+ALERT0052,U010,2026-10,category_over,Food,high,602.64,569.6,-33.04,Food spend 602.64 exceeded limit 569.60 by 33.04,Food exceeded its budget by 33.04. Consider reducing next month's food allocation.
+ALERT0053,U010,2026-10,savings_goal_missed,Savings,warning,331.56,502.59,-171.03,Savings goal missed: 331.56 saved vs 502.59 target (-171.03 short),Your savings goal was missed by -171.03. Consider setting aside -171.03 next month.
+ALERT0054,U010,2026-11,category_over,Food,high,590.72,569.6,-21.12,Food spend 590.72 exceeded limit 569.60 by 21.12,Food exceeded its budget by 21.12. Consider reducing next month's food allocation.
+ALERT0055,U010,2026-11,category_over,Utilities,high,271.03,268.05,-2.98,Utilities spend 271.03 exceeded limit 268.05 by 2.98,Utilities exceeded its budget by 2.98. Consider reducing next month's utilities allocation.
+ALERT0056,U011,2026-09,rent_affordability,Rent,high,1795.93,1723.75,-72.18,"Rent takes up 36.5% of income, above the 35% guideline",Your rent takes up 36.5% of your income. Consider reviewing your housing costs.
+ALERT0057,U011,2026-09,savings_goal_missed,Savings,warning,581.38,722.47,-141.09,Savings goal missed: 581.38 saved vs 722.47 target (-141.09 short),Your savings goal was missed by -141.09. Consider setting aside -141.09 next month.
+ALERT0058,U011,2026-10,rent_affordability,Rent,high,1742.95,1677.2,-65.75,"Rent takes up 36.4% of income, above the 35% guideline",Your rent takes up 36.4% of your income. Consider reviewing your housing costs.
+ALERT0059,U011,2026-10,savings_goal_missed,Savings,warning,453.66,722.47,-268.81,Savings goal missed: 453.66 saved vs 722.47 target (-268.81 short),Your savings goal was missed by -268.81. Consider setting aside -268.81 next month.
+ALERT0060,U011,2026-11,rent_affordability,Rent,high,1769.97,1656.36,-113.61,"Rent takes up 37.4% of income, above the 35% guideline",Your rent takes up 37.4% of your income. Consider reviewing your housing costs.
+ALERT0061,U011,2026-11,savings_goal_missed,Savings,warning,586.3,722.47,-136.17,Savings goal missed: 586.30 saved vs 722.47 target (-136.17 short),Your savings goal was missed by -136.17. Consider setting aside -136.17 next month.
+ALERT0062,U012,2026-09,rent_affordability,Rent,high,3298.0,2590.0,-708.0,"Rent takes up 44.6% of income, above the 35% guideline",Your rent takes up 44.6% of your income. Consider reviewing your housing costs.
+ALERT0063,U012,2026-09,savings_goal_missed,Savings,warning,683.0,1110.0,-427.0,"Savings goal missed: 683.00 saved vs 1,110.00 target (-427.00 short)",Your savings goal was missed by -427.00. Consider setting aside -427.00 next month.
+ALERT0064,U012,2026-10,rent_affordability,Rent,high,3330.0,2590.0,-740.0,"Rent takes up 45.0% of income, above the 35% guideline",Your rent takes up 45.0% of your income. Consider reviewing your housing costs.
+ALERT0065,U012,2026-10,savings_goal_missed,Savings,warning,979.0,1110.0,-131.0,"Savings goal missed: 979.00 saved vs 1,110.00 target (-131.00 short)",Your savings goal was missed by -131.00. Consider setting aside -131.00 next month.
+ALERT0066,U012,2026-11,rent_affordability,Rent,high,3267.0,2590.0,-677.0,"Rent takes up 44.1% of income, above the 35% guideline",Your rent takes up 44.1% of your income. Consider reviewing your housing costs.

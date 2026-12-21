@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from payday.budget import build_budgets  # noqa: E402
+from payday.budget import build_budgets, load_config  # noqa: E402
 
 DATA = ROOT / "data"
 
@@ -21,10 +21,13 @@ DATA = ROOT / "data"
 def main() -> None:
     users = pd.read_csv(DATA / "users.csv")
     summary = pd.read_csv(DATA / "monthly_summary.csv")
-    budgets = build_budgets(users, summary)
+    config = load_config()
+    budgets = build_budgets(users, summary, config)
     budgets.to_csv(DATA / "budgets.csv", index=False)
 
     print(f"wrote {len(budgets):>3} rows -> {DATA / 'budgets.csv'}")
+    print(f"default shares total: {sum(config['shares'].values()):.0%}")
+    print(f"user overrides: {len(config['overrides'])}")
     print(budgets.groupby("goal_type")["monthly_limit_usd"].agg(["count", "mean"]).round(2))
     print("\nexample limits for U001:")
     print(
