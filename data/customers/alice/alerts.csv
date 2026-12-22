@@ -1,0 +1,7 @@
+alert_id,user_id,month,alert_type,category,severity,actual_usd,limit_usd,variance_usd,message,recommendation
+ALERT0001,C001,2026-09,rent_affordability,Rent,high,2440.33,1953.34,-486.99,"Rent takes up 43.7% of income, above the 35% guideline",Your rent takes up 43.7% of your income. Consider reviewing your housing costs.
+ALERT0002,C001,2026-09,savings_goal_missed,Savings,warning,618.47,830.95,-212.48,Savings goal missed: 618.47 saved vs 830.95 target (-212.48 short),Your savings goal was missed by -212.48. Consider setting aside -212.48 next month.
+ALERT0003,C001,2026-10,rent_affordability,Rent,high,2466.73,1935.11,-531.62,"Rent takes up 44.6% of income, above the 35% guideline",Your rent takes up 44.6% of your income. Consider reviewing your housing costs.
+ALERT0004,C001,2026-10,savings_goal_missed,Savings,warning,661.87,830.95,-169.08,Savings goal missed: 661.87 saved vs 830.95 target (-169.08 short),Your savings goal was missed by -169.08. Consider setting aside -169.08 next month.
+ALERT0005,C001,2026-11,rent_affordability,Rent,high,2473.82,1928.21,-545.61,"Rent takes up 44.9% of income, above the 35% guideline",Your rent takes up 44.9% of your income. Consider reviewing your housing costs.
+ALERT0006,C001,2026-11,savings_goal_missed,Savings,warning,564.16,830.95,-266.79,Savings goal missed: 564.16 saved vs 830.95 target (-266.79 short),Your savings goal was missed by -266.79. Consider setting aside -266.79 next month.

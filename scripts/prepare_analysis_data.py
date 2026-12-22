@@ -5,6 +5,7 @@ Run with:  python3 scripts/prepare_analysis_data.py
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -14,8 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from payday.fx import load_rates, to_usd  # noqa: E402
-
-DATA = ROOT / "data"
+from payday.workspace import resolve_workspace  # noqa: E402
 
 
 def build_monthly_summary(transactions_usd: pd.DataFrame, users: pd.DataFrame) -> pd.DataFrame:
@@ -76,18 +76,24 @@ def build_monthly_summary(transactions_usd: pd.DataFrame, users: pd.DataFrame) -
 
 
 def main() -> None:
-    rates = load_rates()
-    transactions = pd.read_csv(DATA / "transactions.csv", parse_dates=["date"])
-    users = pd.read_csv(DATA / "users.csv")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--customer", default="demo", help="customer workspace id")
+    args = parser.parse_args()
+    workspace = resolve_workspace(args.customer)
+
+    rates = load_rates(workspace.fx_rates)
+    transactions = pd.read_csv(workspace.transactions, parse_dates=["date"])
+    users = pd.read_csv(workspace.users)
 
     converted = to_usd(transactions, rates)
-    converted.to_csv(DATA / "transactions_usd.csv", index=False)
+    converted.to_csv(workspace.transactions_usd, index=False)
 
     summary = build_monthly_summary(converted, users)
-    summary.to_csv(DATA / "monthly_summary.csv", index=False)
+    summary.to_csv(workspace.monthly_summary, index=False)
 
-    print(f"wrote {len(converted):>4} rows -> {DATA / 'transactions_usd.csv'}")
-    print(f"wrote {len(summary):>4} rows -> {DATA / 'monthly_summary.csv'}")
+    print(f"workspace: {workspace.root}")
+    print(f"wrote {len(converted):>4} rows -> {workspace.transactions_usd}")
+    print(f"wrote {len(summary):>4} rows -> {workspace.monthly_summary}")
     print(f"\nFX source : {rates['source'].iloc[0]}")
     print(f"FX method : {rates['rate_type'].iloc[0]}")
     print(f"months    : {', '.join(sorted(converted['month'].unique()))}")

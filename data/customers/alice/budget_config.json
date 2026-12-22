@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "display_currency": "GBP",
+  "shares": {
+    "Rent": 0.35,
+    "Food": 0.17,
+    "Transport": 0.1,
+    "Shopping": 0.1,
+    "Utilities": 0.08,
+    "Entertainment": 0.05,
+    "Savings": 0.15
+  },
+  "thresholds": {
+    "near_cap_pct": 0.9,
+    "floor_buffer_pct": 1.1,
+    "rent_affordability_pct": 35.0,
+    "severity": {
+      "near": "warning",
+      "category_over": "high",
+      "savings_goal_missed": "warning",
+      "month_overspent": "critical",
+      "rent_affordability": "high"
+    }
+  },
+  "overrides": {}
+}

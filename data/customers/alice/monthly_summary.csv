@@ -1,0 +1,4 @@
+user_id,month,country,city,currency,income_usd,spend_usd,savings_usd,outflow_usd,net_usd,rent_usd,food_usd,rent_pct_of_income,savings_rate_pct,overspent
+C001,2026-09,United Kingdom,London,GBP,5580.96,3362.01,618.47,3980.48,1600.48,2440.33,579.57,43.7,11.1,False
+C001,2026-10,United Kingdom,London,GBP,5528.89,3587.12,661.87,4248.99,1279.9,2466.73,681.8,44.6,12.0,False
+C001,2026-11,United Kingdom,London,GBP,5509.16,3464.42,564.16,4028.58,1480.58,2473.82,474.11,44.9,10.2,False

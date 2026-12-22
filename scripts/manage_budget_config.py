@@ -1,7 +1,8 @@
-"""Inspect or update the saved budget configuration.
+"""Inspect or update one customer's saved budget configuration.
 
 Examples:
     python3 scripts/manage_budget_config.py --show
+    python3 scripts/manage_budget_config.py --customer demo --display-currency GBP
     python3 scripts/manage_budget_config.py --user U001 --category Food --share 0.20
     python3 scripts/manage_budget_config.py --user U003 --category Shopping --limit 300
     python3 scripts/manage_budget_config.py --user U005 --savings-goal 0.25
@@ -18,16 +19,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from payday.budget import (  # noqa: E402
-    DEFAULT_CONFIG_PATH,
-    DEFAULT_SHARES,
-    load_config,
-    save_config,
-)
+from payday.budget import DEFAULT_SHARES, load_config, save_config  # noqa: E402
+from payday.display import DISPLAY_CURRENCIES, validate_display_currency  # noqa: E402
+from payday.workspace import resolve_workspace  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--customer", default="demo", help="customer workspace id")
     parser.add_argument("--show", action="store_true", help="print the current config")
     parser.add_argument("--user", help="user id to customize, e.g. U001")
     parser.add_argument("--category", help="category to customize")
@@ -35,13 +34,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=float, help="new custom dollar limit")
     parser.add_argument("--savings-goal", type=float, help="new savings share for this user")
     parser.add_argument("--reset-user", help="remove all overrides for a user")
-    parser.add_argument("--path", type=Path, default=DEFAULT_CONFIG_PATH)
+    parser.add_argument(
+        "--display-currency",
+        help=f"currency for customer-facing display: {', '.join(DISPLAY_CURRENCIES)}",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    config = load_config(args.path)
+    workspace = resolve_workspace(args.customer)
+    path = workspace.budget_config
+    config = load_config(path)
 
     if args.show:
         print(json.dumps(config, indent=2))
@@ -49,12 +53,20 @@ def main() -> None:
 
     if args.reset_user:
         config["overrides"].pop(args.reset_user, None)
-        save_config(config, args.path)
-        print(f"removed overrides for {args.reset_user}")
+        save_config(config, path)
+        print(f"{args.customer}: removed overrides for {args.reset_user}")
+        return
+
+    if args.display_currency:
+        code = validate_display_currency(args.display_currency)
+        config["display_currency"] = code
+        save_config(config, path)
+        print(f"{args.customer}: display currency = {code}")
+        print(f"saved {path}; regenerate the spreadsheet to apply it")
         return
 
     if not args.user:
-        raise SystemExit("provide --user, --reset-user, or --show")
+        raise SystemExit("provide --user, --reset-user, --display-currency, or --show")
 
     override = config["overrides"].setdefault(args.user, {})
 
@@ -80,8 +92,8 @@ def main() -> None:
     else:
         raise SystemExit("nothing to change: use --share, --limit, or --savings-goal")
 
-    save_config(config, args.path)
-    print(f"saved {args.path}; run 'make budget' to regenerate outputs")
+    save_config(config, path)
+    print(f"saved {path}; run 'make budget' to regenerate outputs")
 
 
 if __name__ == "__main__":

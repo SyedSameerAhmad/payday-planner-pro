@@ -5,13 +5,12 @@ Run with:  pytest -q
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+from payday.workspace import resolve_workspace
+
+DATA = resolve_workspace("demo").root
 
 EXPECTED_CATEGORIES = {
     "Food",

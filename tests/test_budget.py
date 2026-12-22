@@ -18,9 +18,9 @@ from payday.budget import (
     load_config,
     save_config,
 )
+from payday.workspace import resolve_workspace
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DATA = resolve_workspace("demo").root
 
 
 @pytest.fixture(scope="module")
@@ -40,12 +40,12 @@ def transactions() -> pd.DataFrame:
 
 @pytest.fixture(scope="module")
 def config() -> dict:
-    return load_config()
+    return load_config(DATA / "budget_config.json")
 
 
 @pytest.fixture(scope="module")
 def budgets() -> pd.DataFrame:
-    return load_budgets()
+    return load_budgets(DATA / "budgets.csv")
 
 
 @pytest.fixture(scope="module")
@@ -242,7 +242,7 @@ def test_recommendations_are_explainable(alerts: pd.DataFrame) -> None:
 
 
 def test_config_round_trip_and_validation(tmp_path: Path) -> None:
-    config = load_config()
+    config = load_config(DATA / "budget_config.json")
     assert config["shares"] == DEFAULT_SHARES
     assert config["overrides"] == {}
 
@@ -260,7 +260,7 @@ def test_config_round_trip_and_validation(tmp_path: Path) -> None:
 def test_custom_limits_and_savings_goal_are_applied(
     users: pd.DataFrame, summary: pd.DataFrame
 ) -> None:
-    config = load_config()
+    config = load_config(DATA / "budget_config.json")
     config["overrides"]["U001"] = {
         "shares": {"Food": 0.20, "Savings": 0.25},
         "limits_usd": {"Shopping": 300.0},

@@ -19,6 +19,8 @@ from typing import Any
 
 import pandas as pd
 
+from payday.display import DISPLAY_CURRENCIES, validate_display_currency
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_BUDGETS_PATH = ROOT / "data" / "budgets.csv"
 DEFAULT_CONFIG_PATH = ROOT / "data" / "budget_config.json"
@@ -36,6 +38,7 @@ DEFAULT_SHARES: dict[str, float] = {
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "version": 1,
+    "display_currency": "USD",
     "shares": copy.deepcopy(DEFAULT_SHARES),
     "thresholds": {
         "near_cap_pct": 0.90,
@@ -120,6 +123,11 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
         raise ValueError("budget config must be a JSON object")
     if data.get("version") != 1:
         raise ValueError(f"unsupported budget config version: {data.get('version')}")
+
+    if "display_currency" in data:
+        config["display_currency"] = validate_display_currency(data["display_currency"])
+    if config["display_currency"] not in DISPLAY_CURRENCIES:
+        raise ValueError("display_currency is not supported")
 
     shares = data.get("shares")
     if shares is not None:

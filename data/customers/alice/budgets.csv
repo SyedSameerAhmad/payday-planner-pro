@@ -1,0 +1,8 @@
+user_id,category,goal_type,monthly_limit_usd,rule,source
+C001,Rent,cap,1938.88,35% of net income (recommended rent budget),budget_config.json (income share)
+C001,Food,cap,941.74,17% of net income,budget_config.json (income share)
+C001,Transport,cap,553.97,10% of net income,budget_config.json (income share)
+C001,Shopping,cap,553.97,10% of net income,budget_config.json (income share)
+C001,Utilities,cap,443.17,8% of net income,budget_config.json (income share)
+C001,Entertainment,cap,276.98,5% of net income,budget_config.json (income share)
+C001,Savings,floor,830.95,at least 15% of net income,budget_config.json (income share)

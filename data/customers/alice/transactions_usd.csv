@@ -1,0 +1,42 @@
+transaction_id,user_id,date,type,category,description,amount,currency,payment_method,month,fx_units_per_usd,amount_usd
+TXN00001,C001,2026-09-01,expense,Rent,Monthly rent,1819,GBP,bank_transfer,2026-09,0.745392,2440.33
+TXN00002,C001,2026-09-03,expense,Food,Weekly groceries,112,GBP,cash,2026-09,0.745392,150.26
+TXN00003,C001,2026-09-04,expense,Entertainment,Weekend outing,68,GBP,bank_transfer,2026-09,0.745392,91.23
+TXN00004,C001,2026-09-07,expense,Shopping,Personal care items,26,GBP,cash,2026-09,0.745392,34.88
+TXN00005,C001,2026-09-08,expense,Utilities,Mobile bill,24,GBP,card,2026-09,0.745392,32.2
+TXN00006,C001,2026-09-10,expense,Food,Weekly groceries,78,GBP,card,2026-09,0.745392,104.64
+TXN00007,C001,2026-09-10,expense,Utilities,Electricity bill,61,GBP,card,2026-09,0.745392,81.84
+TXN00008,C001,2026-09-12,expense,Utilities,Internet bill,38,GBP,card,2026-09,0.745392,50.98
+TXN00009,C001,2026-09-17,expense,Food,Weekly groceries,99,GBP,card,2026-09,0.745392,132.82
+TXN00010,C001,2026-09-24,expense,Food,Weekly groceries,118,GBP,card,2026-09,0.745392,158.31
+TXN00011,C001,2026-09-25,income,Salary,Monthly salary,4160,GBP,bank_transfer,2026-09,0.745392,5580.96
+TXN00012,C001,2026-09-26,expense,Savings,Transfer to savings account,461,GBP,bank_transfer,2026-09,0.745392,618.47
+TXN00013,C001,2026-09-28,expense,Food,Restaurant dinner,25,GBP,card,2026-09,0.745392,33.54
+TXN00014,C001,2026-09-28,expense,Shopping,Clothing,38,GBP,bank_transfer,2026-09,0.745392,50.98
+TXN00015,C001,2026-10-01,expense,Rent,Monthly rent,1856,GBP,bank_transfer,2026-10,0.752412,2466.73
+TXN00016,C001,2026-10-04,expense,Food,Weekly groceries,125,GBP,card,2026-10,0.752412,166.13
+TXN00017,C001,2026-10-08,expense,Entertainment,Cinema tickets,25,GBP,wallet,2026-10,0.752412,33.23
+TXN00018,C001,2026-10-08,expense,Shopping,Clothing,96,GBP,wallet,2026-10,0.752412,127.59
+TXN00019,C001,2026-10-09,expense,Food,Weekly groceries,109,GBP,card,2026-10,0.752412,144.87
+TXN00020,C001,2026-10-09,expense,Utilities,Mobile bill,30,GBP,card,2026-10,0.752412,39.87
+TXN00021,C001,2026-10-10,expense,Utilities,Electricity bill,120,GBP,card,2026-10,0.752412,159.49
+TXN00022,C001,2026-10-12,expense,Utilities,Internet bill,59,GBP,card,2026-10,0.752412,78.41
+TXN00023,C001,2026-10-17,expense,Food,Weekly groceries,123,GBP,cash,2026-10,0.752412,163.47
+TXN00024,C001,2026-10-24,expense,Food,Weekly groceries,97,GBP,cash,2026-10,0.752412,128.92
+TXN00025,C001,2026-10-25,income,Salary,Monthly salary,4160,GBP,bank_transfer,2026-10,0.752412,5528.89
+TXN00026,C001,2026-10-26,expense,Savings,Transfer to savings account,498,GBP,bank_transfer,2026-10,0.752412,661.87
+TXN00027,C001,2026-10-28,expense,Food,Weekly groceries,59,GBP,wallet,2026-10,0.752412,78.41
+TXN00028,C001,2026-11-01,expense,Rent,Monthly rent,1868,GBP,bank_transfer,2026-11,0.755106,2473.82
+TXN00029,C001,2026-11-02,expense,Food,Weekly groceries,138,GBP,cash,2026-11,0.755106,182.76
+TXN00030,C001,2026-11-08,expense,Transport,Fuel,76,GBP,card,2026-11,0.755106,100.65
+TXN00031,C001,2026-11-08,expense,Utilities,Internet bill,61,GBP,wallet,2026-11,0.755106,80.78
+TXN00032,C001,2026-11-10,expense,Food,Weekly groceries,78,GBP,cash,2026-11,0.755106,103.3
+TXN00033,C001,2026-11-10,expense,Transport,Public transport pass,43,GBP,bank_transfer,2026-11,0.755106,56.95
+TXN00034,C001,2026-11-10,expense,Utilities,Electricity bill,156,GBP,card,2026-11,0.755106,206.59
+TXN00035,C001,2026-11-10,expense,Utilities,Mobile bill,20,GBP,wallet,2026-11,0.755106,26.49
+TXN00036,C001,2026-11-17,expense,Food,Weekly groceries,65,GBP,card,2026-11,0.755106,86.08
+TXN00037,C001,2026-11-17,expense,Transport,Ride-hailing trip,21,GBP,cash,2026-11,0.755106,27.81
+TXN00038,C001,2026-11-25,expense,Entertainment,Streaming subscription,13,GBP,wallet,2026-11,0.755106,17.22
+TXN00039,C001,2026-11-25,expense,Food,Weekly groceries,77,GBP,cash,2026-11,0.755106,101.97
+TXN00040,C001,2026-11-25,income,Salary,Monthly salary,4160,GBP,bank_transfer,2026-11,0.755106,5509.16
+TXN00041,C001,2026-11-26,expense,Savings,Transfer to savings account,426,GBP,bank_transfer,2026-11,0.755106,564.16

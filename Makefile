@@ -1,27 +1,37 @@
 PYTHON ?= python3
+CUSTOMER ?= demo
+CURRENCY ?=
 
-.PHONY: help setup data fx eda budget test lint fmt check clean
+.PHONY: help setup data fx eda budget spreadsheet customer list-customers test lint fmt check clean
 
 help:  ## Show available targets
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 
 setup:  ## Create virtualenv and install dependencies
 	$(PYTHON) -m venv .venv
 	.venv/bin/pip install --upgrade pip
 	.venv/bin/pip install -r requirements.txt
 
-data:  ## Regenerate local-currency CSVs
-	$(PYTHON) scripts/generate_sample_data.py
+data:  ## Regenerate local-currency CSVs (demo workspace only)
+	$(PYTHON) scripts/generate_sample_data.py --customer demo
 
-fx: data  ## Regenerate USD data and monthly summary
-	$(PYTHON) scripts/prepare_analysis_data.py
+fx: data  ## Regenerate USD data and monthly summary for $(CUSTOMER)
+	$(PYTHON) scripts/prepare_analysis_data.py --customer $(CUSTOMER)
 
-eda: fx  ## Regenerate charts and EDA report
-	$(PYTHON) scripts/eda_report.py
+eda: fx  ## Regenerate charts and EDA report for $(CUSTOMER)
+	$(PYTHON) scripts/eda_report.py --customer $(CUSTOMER)
 
-budget: eda  ## Generate budgets, status and alerts
-	$(PYTHON) scripts/generate_budgets.py
-	$(PYTHON) scripts/evaluate_budgets.py
+budget: eda  ## Generate budgets, status and alerts for $(CUSTOMER)
+	$(PYTHON) scripts/generate_budgets.py --customer $(CUSTOMER)
+	$(PYTHON) scripts/evaluate_budgets.py --customer $(CUSTOMER)
+
+spreadsheet: budget  ## Export the customer-facing Excel workbook
+	$(PYTHON) scripts/export_customer_spreadsheet.py --customer $(CUSTOMER) $(if $(CURRENCY),--currency $(CURRENCY),)
+
+customer: spreadsheet  ## Full isolated pipeline for CUSTOMER=<id>
+
+list-customers:  ## List complete customer workspaces
+	PYTHONPATH=src $(PYTHON) -c "from payday.workspace import list_customers; print('\n'.join(list_customers()))"
 
 test:  ## Run the test suite
 	pytest -q

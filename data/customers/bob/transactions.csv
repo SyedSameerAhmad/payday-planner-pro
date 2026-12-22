@@ -1,0 +1,42 @@
+transaction_id,user_id,date,type,category,description,amount,currency,payment_method
+TXN00001,C001,2026-09-01,expense,Rent,Monthly rent,2296,CAD,bank_transfer
+TXN00002,C001,2026-09-03,expense,Food,Weekly groceries,188,CAD,cash
+TXN00003,C001,2026-09-04,expense,Entertainment,Weekend outing,115,CAD,bank_transfer
+TXN00004,C001,2026-09-07,expense,Shopping,Personal care items,45,CAD,cash
+TXN00005,C001,2026-09-08,expense,Utilities,Mobile bill,40,CAD,card
+TXN00006,C001,2026-09-10,expense,Food,Weekly groceries,132,CAD,card
+TXN00007,C001,2026-09-10,expense,Utilities,Electricity bill,103,CAD,card
+TXN00008,C001,2026-09-12,expense,Utilities,Internet bill,64,CAD,card
+TXN00009,C001,2026-09-17,expense,Food,Weekly groceries,167,CAD,card
+TXN00010,C001,2026-09-24,expense,Food,Weekly groceries,200,CAD,card
+TXN00011,C001,2026-09-25,income,Salary,Monthly salary,6480,CAD,bank_transfer
+TXN00012,C001,2026-09-26,expense,Savings,Transfer to savings account,1212,CAD,bank_transfer
+TXN00013,C001,2026-09-28,expense,Food,Restaurant dinner,43,CAD,card
+TXN00014,C001,2026-09-28,expense,Shopping,Clothing,64,CAD,bank_transfer
+TXN00015,C001,2026-10-01,expense,Rent,Monthly rent,2343,CAD,bank_transfer
+TXN00016,C001,2026-10-04,expense,Food,Weekly groceries,211,CAD,card
+TXN00017,C001,2026-10-08,expense,Entertainment,Cinema tickets,42,CAD,wallet
+TXN00018,C001,2026-10-08,expense,Shopping,Clothing,161,CAD,wallet
+TXN00019,C001,2026-10-09,expense,Food,Weekly groceries,184,CAD,card
+TXN00020,C001,2026-10-09,expense,Utilities,Mobile bill,51,CAD,card
+TXN00021,C001,2026-10-10,expense,Utilities,Electricity bill,203,CAD,card
+TXN00022,C001,2026-10-12,expense,Utilities,Internet bill,100,CAD,card
+TXN00023,C001,2026-10-17,expense,Food,Weekly groceries,208,CAD,cash
+TXN00024,C001,2026-10-24,expense,Food,Weekly groceries,164,CAD,cash
+TXN00025,C001,2026-10-25,income,Salary,Monthly salary,6480,CAD,bank_transfer
+TXN00026,C001,2026-10-26,expense,Savings,Transfer to savings account,1308,CAD,bank_transfer
+TXN00027,C001,2026-10-28,expense,Food,Weekly groceries,99,CAD,wallet
+TXN00028,C001,2026-11-01,expense,Rent,Monthly rent,2359,CAD,bank_transfer
+TXN00029,C001,2026-11-02,expense,Food,Weekly groceries,233,CAD,cash
+TXN00030,C001,2026-11-08,expense,Transport,Fuel,128,CAD,card
+TXN00031,C001,2026-11-08,expense,Utilities,Internet bill,103,CAD,wallet
+TXN00032,C001,2026-11-10,expense,Food,Weekly groceries,132,CAD,cash
+TXN00033,C001,2026-11-10,expense,Transport,Public transport pass,72,CAD,bank_transfer
+TXN00034,C001,2026-11-10,expense,Utilities,Electricity bill,264,CAD,card
+TXN00035,C001,2026-11-10,expense,Utilities,Mobile bill,33,CAD,wallet
+TXN00036,C001,2026-11-17,expense,Food,Weekly groceries,110,CAD,card
+TXN00037,C001,2026-11-17,expense,Transport,Ride-hailing trip,36,CAD,cash
+TXN00038,C001,2026-11-25,expense,Entertainment,Streaming subscription,22,CAD,wallet
+TXN00039,C001,2026-11-25,expense,Food,Weekly groceries,130,CAD,cash
+TXN00040,C001,2026-11-25,income,Salary,Monthly salary,6480,CAD,bank_transfer
+TXN00041,C001,2026-11-26,expense,Savings,Transfer to savings account,1120,CAD,bank_transfer

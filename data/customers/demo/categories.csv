@@ -1,0 +1,8 @@
+category,type,description
+Food,expense,"Groceries, restaurants, cafes"
+Rent,expense,Monthly housing payment
+Transport,expense,"Fuel, ride-hailing, public transport"
+Shopping,expense,"Clothing, electronics, personal items"
+Utilities,expense,"Electricity, gas, internet, mobile"
+Entertainment,expense,"Streaming, cinema, outings"
+Savings,savings,Transfers into savings or investments

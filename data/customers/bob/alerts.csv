@@ -1,0 +1,4 @@
+alert_id,user_id,month,alert_type,category,severity,actual_usd,limit_usd,variance_usd,message,recommendation
+ALERT0001,C001,2026-09,rent_affordability,Rent,high,1644.54,1624.49,-20.05,"Rent takes up 35.4% of income, above the 35% guideline",Your rent takes up 35.4% of your income. Consider reviewing your housing costs.
+ALERT0002,C001,2026-10,rent_affordability,Rent,high,1656.99,1603.94,-53.05,"Rent takes up 36.2% of income, above the 35% guideline",Your rent takes up 36.2% of your income. Consider reviewing your housing costs.
+ALERT0003,C001,2026-11,rent_affordability,Rent,high,1661.91,1597.8,-64.11,"Rent takes up 36.4% of income, above the 35% guideline",Your rent takes up 36.4% of your income. Consider reviewing your housing costs.

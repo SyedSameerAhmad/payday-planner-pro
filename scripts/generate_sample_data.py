@@ -19,13 +19,18 @@ from __future__ import annotations
 
 import csv
 import random
+import shutil
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from payday.workspace import resolve_workspace  # noqa: E402
+
 SEED = 42
 MONTHS = [(2026, 9), (2026, 10), (2026, 11)]  # Sep, Oct, Nov 2026
-
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 CATEGORIES = [
     ("Food", "expense", "Groceries, restaurants, cafes"),
@@ -142,19 +147,31 @@ def month_days(year: int, month: int) -> list[date]:
     return days
 
 
-def build_transactions() -> list[dict]:
-    rng = random.Random(SEED)
+def build_transactions(
+    users: list[tuple] | None = None,
+    events: dict | None = None,
+    seed: int = SEED,
+) -> list[dict]:
+    """Build deterministic transactions for the given user tuples.
+
+    ``users`` uses the same 7-field shape as ``USERS``; ``events`` uses the
+    ``OVERSPEND_EVENTS`` shape. Passing empty events is how new customer
+    workspaces are generated without the demo users' one-off anomalies.
+    """
+    users = USERS if users is None else users
+    events = OVERSPEND_EVENTS if events is None else events
+    rng = random.Random(seed)
     rows: list[dict] = []
     txn_no = 0
 
-    for user_id, _, _, city, _, currency, income_usd in USERS:
+    for user_id, _, _, city, _, currency, income_usd in users:
         money = Money(currency)
         income = round(income_usd * CURRENCY_SCALE[currency])
 
         # Rent is roughly a quarter to a third of income, adjusted by city.
         rent_base = min(
             income * 0.45,  # cap rent burden at 45% of net income
-            income * rng.uniform(0.24, 0.34) * CITY_RENT_MULTIPLIER[city],
+            income * rng.uniform(0.24, 0.34) * CITY_RENT_MULTIPLIER.get(city, 1.0),
         )
 
         for year, month in MONTHS:
@@ -222,7 +239,7 @@ def build_transactions() -> list[dict]:
                 )
 
             # Occasional one-off purchase can push a user over budget.
-            event = OVERSPEND_EVENTS.get((user_id, (year, month)))
+            event = events.get((user_id, (year, month)))
             if event:
                 label, category, low_usd, high_usd = event
                 monthly.append(
@@ -280,11 +297,36 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
     print(f"wrote {len(rows):>4} rows -> {path}")
 
 
-def main() -> None:
-    user_rows = []
-    for index, (user_id, name, email, city, country, currency, income_usd) in enumerate(USERS):
-        rng = random.Random(SEED + index)
-        user_rows.append(
+USER_COLUMNS = [
+    "user_id",
+    "name",
+    "email",
+    "city",
+    "country",
+    "monthly_income",
+    "currency",
+    "joined_date",
+]
+CATEGORY_COLUMNS = ["category", "type", "description"]
+TRANSACTION_COLUMNS = [
+    "transaction_id",
+    "user_id",
+    "date",
+    "type",
+    "category",
+    "description",
+    "amount",
+    "currency",
+    "payment_method",
+]
+
+
+def build_user_rows(users: list[tuple] | None = None, seed: int = SEED) -> list[dict]:
+    users = USERS if users is None else users
+    rows = []
+    for index, (user_id, name, email, city, country, currency, income_usd) in enumerate(users):
+        rng = random.Random(seed + index)
+        rows.append(
             {
                 "user_id": user_id,
                 "name": name,
@@ -296,41 +338,33 @@ def main() -> None:
                 "joined_date": date(2025, rng.randint(1, 12), rng.randint(1, 28)).isoformat(),
             }
         )
+    return rows
 
-    category_rows = [
+
+def build_category_rows() -> list[dict]:
+    return [
         {"category": name, "type": kind, "description": desc} for name, kind, desc in CATEGORIES
     ]
 
-    write_csv(
-        DATA_DIR / "users.csv",
-        [
-            "user_id",
-            "name",
-            "email",
-            "city",
-            "country",
-            "monthly_income",
-            "currency",
-            "joined_date",
-        ],
-        user_rows,
-    )
-    write_csv(DATA_DIR / "categories.csv", ["category", "type", "description"], category_rows)
-    write_csv(
-        DATA_DIR / "transactions.csv",
-        [
-            "transaction_id",
-            "user_id",
-            "date",
-            "type",
-            "category",
-            "description",
-            "amount",
-            "currency",
-            "payment_method",
-        ],
-        build_transactions(),
-    )
+
+def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--customer", default="demo", help="must be 'demo'")
+    args = parser.parse_args()
+    if args.customer != "demo":
+        raise SystemExit(
+            "the sample generator only writes the demo workspace; "
+            "use scripts/create_customer.py for a real customer"
+        )
+    workspace = resolve_workspace()
+    if not workspace.fx_rates.exists():
+        shutil.copy2(ROOT / "data" / "fx_rates.csv", workspace.fx_rates)
+    write_csv(workspace.users, USER_COLUMNS, build_user_rows())
+    write_csv(workspace.categories, CATEGORY_COLUMNS, build_category_rows())
+    write_csv(workspace.transactions, TRANSACTION_COLUMNS, build_transactions())
+    print(f"workspace: {workspace.root}")
 
 
 if __name__ == "__main__":

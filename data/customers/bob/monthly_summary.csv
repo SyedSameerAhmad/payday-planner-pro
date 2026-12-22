@@ -1,0 +1,4 @@
+user_id,month,country,city,currency,income_usd,spend_usd,savings_usd,outflow_usd,net_usd,rent_usd,food_usd,rent_pct_of_income,savings_rate_pct,overspent
+C001,2026-09,Canada,Toronto,CAD,4641.39,2476.13,868.11,3344.24,1297.15,1644.54,522.88,35.4,18.7,False
+C001,2026-10,Canada,Toronto,CAD,4582.7,2663.34,925.03,3588.37,994.33,1656.99,612.44,36.2,20.2,False
+C001,2026-11,Canada,Toronto,CAD,4565.14,2551.68,789.04,3340.72,1224.42,1661.91,426.21,36.4,17.3,False

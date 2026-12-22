@@ -1,0 +1,42 @@
+transaction_id,user_id,date,type,category,description,amount,currency,payment_method,month,fx_units_per_usd,amount_usd
+TXN00001,C001,2026-09-01,expense,Rent,Monthly rent,2296,CAD,bank_transfer,2026-09,1.396132,1644.54
+TXN00002,C001,2026-09-03,expense,Food,Weekly groceries,188,CAD,cash,2026-09,1.396132,134.66
+TXN00003,C001,2026-09-04,expense,Entertainment,Weekend outing,115,CAD,bank_transfer,2026-09,1.396132,82.37
+TXN00004,C001,2026-09-07,expense,Shopping,Personal care items,45,CAD,cash,2026-09,1.396132,32.23
+TXN00005,C001,2026-09-08,expense,Utilities,Mobile bill,40,CAD,card,2026-09,1.396132,28.65
+TXN00006,C001,2026-09-10,expense,Food,Weekly groceries,132,CAD,card,2026-09,1.396132,94.55
+TXN00007,C001,2026-09-10,expense,Utilities,Electricity bill,103,CAD,card,2026-09,1.396132,73.78
+TXN00008,C001,2026-09-12,expense,Utilities,Internet bill,64,CAD,card,2026-09,1.396132,45.84
+TXN00009,C001,2026-09-17,expense,Food,Weekly groceries,167,CAD,card,2026-09,1.396132,119.62
+TXN00010,C001,2026-09-24,expense,Food,Weekly groceries,200,CAD,card,2026-09,1.396132,143.25
+TXN00011,C001,2026-09-25,income,Salary,Monthly salary,6480,CAD,bank_transfer,2026-09,1.396132,4641.39
+TXN00012,C001,2026-09-26,expense,Savings,Transfer to savings account,1212,CAD,bank_transfer,2026-09,1.396132,868.11
+TXN00013,C001,2026-09-28,expense,Food,Restaurant dinner,43,CAD,card,2026-09,1.396132,30.8
+TXN00014,C001,2026-09-28,expense,Shopping,Clothing,64,CAD,bank_transfer,2026-09,1.396132,45.84
+TXN00015,C001,2026-10-01,expense,Rent,Monthly rent,2343,CAD,bank_transfer,2026-10,1.414014,1656.99
+TXN00016,C001,2026-10-04,expense,Food,Weekly groceries,211,CAD,card,2026-10,1.414014,149.22
+TXN00017,C001,2026-10-08,expense,Entertainment,Cinema tickets,42,CAD,wallet,2026-10,1.414014,29.7
+TXN00018,C001,2026-10-08,expense,Shopping,Clothing,161,CAD,wallet,2026-10,1.414014,113.86
+TXN00019,C001,2026-10-09,expense,Food,Weekly groceries,184,CAD,card,2026-10,1.414014,130.13
+TXN00020,C001,2026-10-09,expense,Utilities,Mobile bill,51,CAD,card,2026-10,1.414014,36.07
+TXN00021,C001,2026-10-10,expense,Utilities,Electricity bill,203,CAD,card,2026-10,1.414014,143.56
+TXN00022,C001,2026-10-12,expense,Utilities,Internet bill,100,CAD,card,2026-10,1.414014,70.72
+TXN00023,C001,2026-10-17,expense,Food,Weekly groceries,208,CAD,cash,2026-10,1.414014,147.1
+TXN00024,C001,2026-10-24,expense,Food,Weekly groceries,164,CAD,cash,2026-10,1.414014,115.98
+TXN00025,C001,2026-10-25,income,Salary,Monthly salary,6480,CAD,bank_transfer,2026-10,1.414014,4582.7
+TXN00026,C001,2026-10-26,expense,Savings,Transfer to savings account,1308,CAD,bank_transfer,2026-10,1.414014,925.03
+TXN00027,C001,2026-10-28,expense,Food,Weekly groceries,99,CAD,wallet,2026-10,1.414014,70.01
+TXN00028,C001,2026-11-01,expense,Rent,Monthly rent,2359,CAD,bank_transfer,2026-11,1.419452,1661.91
+TXN00029,C001,2026-11-02,expense,Food,Weekly groceries,233,CAD,cash,2026-11,1.419452,164.15
+TXN00030,C001,2026-11-08,expense,Transport,Fuel,128,CAD,card,2026-11,1.419452,90.18
+TXN00031,C001,2026-11-08,expense,Utilities,Internet bill,103,CAD,wallet,2026-11,1.419452,72.56
+TXN00032,C001,2026-11-10,expense,Food,Weekly groceries,132,CAD,cash,2026-11,1.419452,92.99
+TXN00033,C001,2026-11-10,expense,Transport,Public transport pass,72,CAD,bank_transfer,2026-11,1.419452,50.72
+TXN00034,C001,2026-11-10,expense,Utilities,Electricity bill,264,CAD,card,2026-11,1.419452,185.99
+TXN00035,C001,2026-11-10,expense,Utilities,Mobile bill,33,CAD,wallet,2026-11,1.419452,23.25
+TXN00036,C001,2026-11-17,expense,Food,Weekly groceries,110,CAD,card,2026-11,1.419452,77.49
+TXN00037,C001,2026-11-17,expense,Transport,Ride-hailing trip,36,CAD,cash,2026-11,1.419452,25.36
+TXN00038,C001,2026-11-25,expense,Entertainment,Streaming subscription,22,CAD,wallet,2026-11,1.419452,15.5
+TXN00039,C001,2026-11-25,expense,Food,Weekly groceries,130,CAD,cash,2026-11,1.419452,91.58
+TXN00040,C001,2026-11-25,income,Salary,Monthly salary,6480,CAD,bank_transfer,2026-11,1.419452,4565.14
+TXN00041,C001,2026-11-26,expense,Savings,Transfer to savings account,1120,CAD,bank_transfer,2026-11,1.419452,789.04

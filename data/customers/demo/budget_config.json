@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "display_currency": "USD",
   "shares": {
     "Rent": 0.35,
     "Food": 0.17,

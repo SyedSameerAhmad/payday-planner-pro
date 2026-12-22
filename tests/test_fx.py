@@ -2,20 +2,18 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 import pytest
 
 from payday.fx import load_rates, to_usd
+from payday.workspace import resolve_workspace
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DATA = resolve_workspace("demo").root
 
 
 @pytest.fixture(scope="module")
 def rates() -> pd.DataFrame:
-    return load_rates()
+    return load_rates(DATA / "fx_rates.csv")
 
 
 @pytest.fixture(scope="module")

@@ -8,6 +8,8 @@ backend so it works in CI as well as locally.
 
 from __future__ import annotations
 
+import argparse
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -18,6 +20,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from payday.workspace import resolve_workspace  # noqa: E402
+
+# Pointed at the active customer workspace by main().
 DATA = ROOT / "data"
 REPORTS = ROOT / "reports"
 
@@ -193,7 +200,14 @@ def write_text_report(summary: pd.DataFrame, tx: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    REPORTS.mkdir(exist_ok=True)
+    global DATA, REPORTS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--customer", default="demo", help="customer workspace id")
+    args = parser.parse_args()
+    workspace = resolve_workspace(args.customer)
+    DATA = workspace.root
+    REPORTS = workspace.root / "reports"
+    REPORTS.mkdir(parents=True, exist_ok=True)
     summary, tx = load_tables()
 
     chart_spend_by_category(tx)
