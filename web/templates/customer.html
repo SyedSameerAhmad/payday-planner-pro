@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}{{ customer_id }} — Payday Planner Pro{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-top">
+    <div>
+      <a class="back" href="/">&larr; All customers</a>
+      <h1>Customer {{ customer_id }}</h1>
+      <p class="rate-note">Showing {{ currency }} @ {{ '%.6f'|format(rate) }} {{ currency }} per 1 USD ({{ rate_month }} ECB monthly average). Internal calculations remain in USD.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/customer/{{ customer_id }}/download?currency={{ currency }}">Download {{ currency }} workbook</a>
+    </div>
+  </div>
+
+  <nav class="currency-switch" aria-label="Display currency">
+    <span class="switch-label">Display currency:</span>
+    {% for code in currencies %}
+    <a class="pill {% if code == currency %}pill-active{% endif %}"
+       href="/customer/{{ customer_id }}?currency={{ code }}&amp;status={{ status_filter }}&amp;severity={{ severity_filter }}&amp;month={{ month_filter }}">{{ code }}</a>
+    {% endfor %}
+  </nav>
+</section>
+
+<p class="disclaimer banner">{{ disclaimer }}</p>
+
+<section class="cards">
+  <div class="card"><span class="card-label">Income ({{ currency }})</span><strong>{{ cards.income }}</strong></div>
+  <div class="card"><span class="card-label">Spend ({{ currency }})</span><strong>{{ cards.spend }}</strong></div>
+  <div class="card"><span class="card-label">Savings ({{ currency }})</span><strong>{{ cards.savings }}</strong></div>
+  <div class="card"><span class="card-label">Net ({{ currency }})</span><strong>{{ cards.net }}</strong></div>
+  <div class="card"><span class="card-label">Overspent months</span><strong>{{ cards.overspent }} / {{ cards.months }}</strong></div>
+</section>
+
+<form class="filters" method="get" action="/customer/{{ customer_id }}">
+  <input type="hidden" name="currency" value="{{ currency }}">
+  <label>Month
+    <select name="month">
+      <option value="all" {% if month_filter == 'all' %}selected{% endif %}>All months</option>
+      {% for m in months %}<option value="{{ m }}" {% if month_filter == m %}selected{% endif %}>{{ m }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Budget status
+    <select name="status">
+      {% for choice in status_choices %}<option value="{{ choice }}" {% if status_filter == choice %}selected{% endif %}>{{ choice|title }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Alert severity
+    <select name="severity">
+      {% for choice in severity_choices %}<option value="{{ choice }}" {% if severity_filter == choice %}selected{% endif %}>{{ choice|title }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="button" type="submit">Apply filters</button>
+  <a class="reset" href="/customer/{{ customer_id }}?currency={{ currency }}">Reset</a>
+</form>
+
+<section class="section">
+  <h2>Budget vs actual <span class="count">{{ status_rows|length }} of {{ counts.status }} rows</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th><th>Month</th><th>Category</th><th>Goal</th>
+          <th class="num">Limit ({{ currency }})</th><th class="num">Spent ({{ currency }})</th><th class="num">Remaining ({{ currency }})</th>
+          <th class="num">Used %</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in status_rows %}
+        <tr>
+          <td><span class="primary">{{ row.user_name }}</span><small class="uid">{{ row.user_id }}</small></td><td>{{ row.month }}</td><td>{{ row.category }}</td><td>{{ row.goal_type }}</td>
+          <td class="num"><span class="primary">{{ row.limit_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.monthly_limit_usd) }} USD</small>{% endif %}</td>
+          <td class="num"><span class="primary">{{ row.actual_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.actual_usd) }} USD</small>{% endif %}</td>
+          <td class="num"><span class="primary">{{ row.remaining_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.remaining_usd) }} USD</small>{% endif %}</td>
+          <td class="num">{{ '%.1f'|format(row.utilization_pct) }}%</td>
+          <td><span class="badge badge-{{ row.status }}">{{ row.status }}</span></td>
+        </tr>
+        {% else %}<tr><td colspan="9" class="empty">No budget rows match these filters.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Alerts and recommendations <span class="count">{{ alert_rows|length }} of {{ counts.alerts }} rows</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>User</th><th>Month</th><th>Type</th><th>Severity</th>
+          <th class="num">Actual ({{ currency }})</th><th class="num">Limit ({{ currency }})</th><th>What happened</th><th>What to do next</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in alert_rows %}
+        <tr>
+          <td>{{ row.alert_id }}</td><td><span class="primary">{{ row.user_name }}</span><small class="uid">{{ row.user_id }}</small></td><td>{{ row.month }}</td>
+          <td>{{ row.alert_type }}</td>
+          <td><span class="badge badge-{{ row.severity }}">{{ row.severity }}</span></td>
+          <td class="num"><span class="primary">{{ row.actual_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.actual_usd) }} USD</small>{% endif %}</td>
+          <td class="num"><span class="primary">{{ row.limit_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.limit_usd) }} USD</small>{% endif %}</td>
+          <td>{{ row.message }}</td><td>{{ row.recommendation }}</td>
+        </tr>
+        {% else %}<tr><td colspan="9" class="empty">No alerts match this severity.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Monthly summary <span class="count">{{ summary_rows|length }} of {{ counts.summary }} rows</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th><th>Month</th><th>Location</th>
+          <th class="num">Income ({{ currency }})</th><th class="num">Spend ({{ currency }})</th><th class="num">Savings ({{ currency }})</th>
+          <th class="num">Net ({{ currency }})</th><th class="num">Rent %</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in summary_rows %}
+        <tr>
+          <td><span class="primary">{{ row.user_name }}</span><small class="uid">{{ row.user_id }}</small></td><td>{{ row.month }}</td><td>{{ row.city }}, {{ row.country }}</td>
+          <td class="num"><span class="primary">{{ row.income_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.income_usd) }} USD</small>{% endif %}</td>
+          <td class="num"><span class="primary">{{ row.spend_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.spend_usd) }} USD</small>{% endif %}</td>
+          <td class="num"><span class="primary">{{ row.savings_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.savings_usd) }} USD</small>{% endif %}</td>
+          <td class="num"><span class="primary">{{ row.net_display }}</span>{% if currency != 'USD' %}<small class="usd">${{ '%.2f'|format(row.net_usd) }} USD</small>{% endif %}</td>
+          <td class="num">{{ '%.1f'|format(row.rent_pct_of_income) }}%</td>
+        </tr>
+        {% else %}<tr><td colspan="8" class="empty">No summary rows match these filters.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

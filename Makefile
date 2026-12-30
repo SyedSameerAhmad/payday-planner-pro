@@ -2,7 +2,7 @@ PYTHON ?= python3
 CUSTOMER ?= demo
 CURRENCY ?=
 
-.PHONY: help setup data fx eda budget spreadsheet customer list-customers test lint fmt check clean
+.PHONY: help setup data fx eda budget spreadsheet customer list-customers serve test lint fmt check clean
 
 help:  ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -32,6 +32,9 @@ customer: spreadsheet  ## Full isolated pipeline for CUSTOMER=<id>
 
 list-customers:  ## List complete customer workspaces
 	PYTHONPATH=src $(PYTHON) -c "from payday.workspace import list_customers; print('\n'.join(list_customers()))"
+
+serve:  ## Run the customer web app locally at http://127.0.0.1:8000
+	$(PYTHON) -m uvicorn web.app:app --reload
 
 test:  ## Run the test suite
 	pytest -q

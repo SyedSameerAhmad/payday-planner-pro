@@ -310,7 +310,10 @@ All alerts are deterministic and regenerate from the CSVs.
 ## `budget_view_<CURRENCY>.xlsx` — customer spreadsheet
 
 A presentation layer generated from the CSVs in the same workspace. One workbook
-per customer and display currency (e.g. `budget_view_GBP.xlsx`).
+per customer and display currency (e.g. `budget_view_GBP.xlsx`). Built by
+`payday.spreadsheet.export_workbook`, shared by the CLI
+(`scripts/export_customer_spreadsheet.py`) and the web app
+(`GET /customer/<id>/download?currency=<CURRENCY>`), so all three are identical.
 
 | Sheet | Purpose |
 |---|---|

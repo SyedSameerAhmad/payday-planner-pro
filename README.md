@@ -4,22 +4,23 @@
 
 A personal-finance analytics toolkit: generate realistic multi-currency transaction data, analyse spending by category, and turn the results into a customer-ready budget workbook.
 
-> **Status:** Customer workspaces, display-only currency views, and an Excel deliverable are complete. Internal analysis remains USD-only.
+> **Status:** Week 5 — customer-facing web app MVP complete (read-only dashboard, display-currency switch, workbook download). Internal analysis remains USD-only.
 
 ---
 
 ## Features
 
 - **Isolated customer workspaces** — each customer has their own folder under `data/customers/<id>/` with private records, budgets, config, reports, and workbook. No customer can see another's data.
+- **Customer-facing web app** — a FastAPI dashboard to pick a workspace, filter budgets and alerts, switch display currency, and download the workbook (`make serve`).
 - **Customer-facing spreadsheet** — a styled `.xlsx` with Budget, Alerts, Monthly Summary, and About sheets; the CLI and CSVs remain the development interface.
-- **Display-only currency views** — GBP, EUR, CAD, AUD or USD using the same ECB monthly-average rates as the USD normalization. The workbook states plainly that this is **not** a live quote, bank transaction, or promise to convert money.
+- **Display-only currency views** — GBP, EUR, CAD, AUD or USD using the same ECB monthly-average rates as the USD normalization. Both the web app and workbook state plainly that this is **not** a live quote, bank transaction, or promise to convert money.
 - **Synthetic demo dataset** — 12 fictional users across the US, UK, Canada, Australia, and Germany, ~3 months of deterministic transactions.
 - **Multi-currency aware** — amounts are recorded locally and normalized to USD; raw amounts are never summed across currencies.
 - **Category taxonomy** — Food, Rent, Transport, Shopping, Utilities, Entertainment, Savings.
 - **Real FX data** — ECB daily reference rates, averaged by month, with the raw JSON kept for audit.
 - **Budgeting engine** — caps plus a savings floor, remaining budget, severity rules, and explainable recommendations. Rent affordability is a separate concern, not a violation.
 - **Reproducible** — fixed seed, deterministic CSVs, and byte-identical Excel files on regeneration.
-- **Tested in CI** — 59 tests on Python 3.12 and 3.13.
+- **Tested in CI** — 70 tests on Python 3.12 and 3.13.
 
 ---
 
@@ -52,8 +53,13 @@ payday-planner-pro/
 ├── src/payday/
 │   ├── workspace.py             # per-customer path resolution and creation
 │   ├── display.py               # display-only conversion and disclaimer
+│   ├── spreadsheet.py           # shared workbook builder (CLI + web download)
 │   ├── fx.py                    # ECB rate loading + USD conversion
 │   └── budget.py                # limits, evaluation, alerts
+├── web/
+│   ├── app.py                   # FastAPI routes and dashboard data
+│   ├── templates/               # base, home, customer pages
+│   └── static/style.css
 ├── scripts/
 │   ├── create_customer.py       # scaffold a new isolated customer
 │   ├── generate_sample_data.py  # demo data only
@@ -69,7 +75,8 @@ payday-planner-pro/
 │   ├── test_budget.py           # budgets, status, alerts, config
 │   ├── test_workspace.py        # isolation and customer ids
 │   ├── test_display.py          # display math, config, workbook contents
-│   └── test_regression.py       # Week 1-3 results unchanged by migration
+│   ├── test_regression.py       # Week 1-3 results unchanged by migration
+│   └── test_web.py              # routes, isolation, filters, download
 ├── .github/workflows/ci.yml
 ├── Makefile
 ├── pyproject.toml
@@ -110,6 +117,7 @@ make eda CUSTOMER=alice                      # charts + report inside that works
 make budget CUSTOMER=alice                   # budgets + status + alerts
 make spreadsheet CUSTOMER=alice CURRENCY=GBP # customer-facing workbook
 make customer CUSTOMER=alice                 # the whole pipeline for one customer
+make serve                                   # web app at http://127.0.0.1:8000
 make check                                   # ruff + pytest (same as CI)
 ```
 
@@ -155,6 +163,21 @@ make spreadsheet CUSTOMER=demo
 > **Display disclaimer:** *Display-only conversion using monthly-average ECB reference rates. This is not a live exchange quote, a bank transaction, or a promise to convert or transfer money. All internal calculations remain in USD.*
 
 The latest month in the rate table is used unless a month is passed explicitly. For USD, display columns are omitted because they would duplicate the USD columns.
+
+### Customer web app (Week 5)
+
+```bash
+make serve
+# open http://127.0.0.1:8000
+```
+
+| Route | What it does |
+|---|---|
+| `GET /` | Lists complete customer workspaces (`demo`, `alice`, `bob`) |
+| `GET /customer/<id>?currency=GBP&status=over&severity=all&month=all` | Read-only dashboard: cards, monthly summary, budget status, alerts; shows user names and IDs, display currency values plus USD reference amounts, and the exact disclaimer |
+| `GET /customer/<id>/download?currency=GBP` | Downloads the same deterministic workbook produced by `scripts/export_customer_spreadsheet.py` |
+
+The display currency defaults to `display_currency` in that customer's `budget_config.json`; the currency switch and download share the same choice. Unknown customers return 404, unsupported currencies and invalid filters return 400. Data never crosses workspaces, and no live FX quote is fetched.
 
 ---
 
@@ -209,7 +232,8 @@ print(alerts[alerts["severity"] == "critical"][["user_id", "month", "message"]])
 
 - **Week 2:** $99,273.30 USD expense spend; $24,932.97 savings; highest rent burden U012 (New York, 44.6%); 3 overspent user-months of 36.
 - **Week 3:** 84 limits (72 caps + 12 savings floors), 252 status rows (188 under, 13 near, 51 over), 66 alerts (22 missed savings, 17 rent affordability, 13 category over, 11 near limit, 3 month overspent).
-- **This iteration:** all Week 1–3 demo results are unchanged after migration; three isolated workspaces (`demo`, `alice`, `bob`) and all five demo display workbooks are generated and tested.
+- **Week 4:** all Week 1–3 demo results unchanged after migration; three isolated workspaces (`demo`, `alice`, `bob`) and all five demo display workbooks generated and tested.
+- **Week 5:** read-only web dashboard per customer with filters, display-currency switch, and identical workbook downloads; 70 tests total.
 
 Full EDA report: `data/customers/demo/reports/eda_report.md`.
 
@@ -236,6 +260,7 @@ Full EDA report: `data/customers/demo/reports/eda_report.md`.
 | 2 | Data validation, FX conversion, EDA charts + report ✅ |
 | 3 | Budgeting engine, category limits, alerts ✅ |
 | 4 | Isolated customers, display currency, spreadsheet deliverable ✅ |
+| 5 | Customer-facing web app MVP (dashboard, currency switch, download) ✅ |
 
 ## License
 

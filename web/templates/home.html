@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Payday Planner Pro — Customers{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Your budget, clearly explained</h1>
+  <p>Choose a customer workspace to view budgets, alerts, and monthly summaries. Each workspace is isolated and keeps all internal calculations in USD, with optional display-only currency views.</p>
+</section>
+
+<section class="section">
+  <h2>Customer workspaces</h2>
+  <div class="grid">
+    {% for customer in customers %}
+    <a class="card card-link" href="/customer/{{ customer.id }}">
+      <span class="card-label">Customer</span>
+      <strong>{{ customer.id }}</strong>
+      <span class="meta">Display currency: {{ customer.display_currency }}</span>
+      {% if customer.is_demo %}<span class="pill">demo data</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section note">
+  <h3>About display currencies</h3>
+  <p>Choose USD, GBP, EUR, CAD or AUD on any dashboard. Display amounts use the saved ECB monthly-average reference rates and are for viewing only.</p>
+  <p class="disclaimer">{{ disclaimer }}</p>
+</section>
+{% endblock %}
