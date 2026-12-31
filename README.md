@@ -4,7 +4,7 @@
 
 A personal-finance analytics toolkit: generate realistic multi-currency transaction data, analyse spending by category, and turn the results into a customer-ready budget workbook.
 
-> **Status:** Week 5 (`v0.5.0`) — customer-facing browser application complete: read-only dashboard, workspace management, display-currency switch, and Excel download. Internal analysis remains USD-only.
+> **Status:** Week 5 (`v0.5.1`) — customer-facing browser application complete: read-only dashboard, workspace management, display-currency switch, and Excel download. Internal analysis remains USD-only.
 
 ---
 
@@ -162,9 +162,7 @@ make spreadsheet CUSTOMER=demo
 | **Monthly Summary** | Income, spend, savings, outflow, net and rent per user-month |
 | **About** | Customer id, display rate and month, regeneration command, the exact disclaimer, and how to read the sheets |
 
-> **Display disclaimer:** *"Display only; not a live exchange quote, bank transaction, or promise to convert or transfer. All internal calculations remain USD."*
->
-> The workbook also states the full Week 4 wording: *"Display-only conversion using monthly-average ECB reference rates. This is not a live exchange quote, a bank transaction, or a promise to convert or transfer money. All internal calculations remain in USD."*
+> **Canonical display disclaimer** (web app and workbook, from `payday.display.DISCLAIMER`): *"Display-only conversion using monthly-average ECB reference rates. This is not a live exchange quote, a bank transaction, or a promise to convert or transfer money. All internal calculations remain in USD."*
 
 The latest month in the rate table is used unless a month is passed explicitly. For USD, display columns are omitted because they would duplicate the USD columns.
 

@@ -24,12 +24,6 @@ from .services import (
 
 WEB_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(WEB_DIR / "templates"))
-# Exact short disclaimer required by the Week 5 specification, shown alongside
-# the full Week 4 disclaimer (which also states the ECB rate basis).
-templates.env.globals["short_disclaimer"] = (
-    "Display only; not a live exchange quote, bank transaction, or promise to "
-    "convert or transfer. All internal calculations remain USD."
-)
 
 STATUS_CHOICES = ("all", "over", "near", "under")
 SEVERITY_CHOICES = ("all", "critical", "high", "warning")

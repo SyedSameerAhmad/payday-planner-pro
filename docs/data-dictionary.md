@@ -352,5 +352,6 @@ Dashboard view models derive from the CSVs as follows (USD sums, then display co
 - **Category breakdown** — per-category sum of `actual_usd` vs `monthly_limit_usd` across the selected status rows, with utilization percentage and status (`over` > `near` > `under` priority).
 - **Monthly comparison** — per-month sums of `income_usd`, `spend_usd`, `savings_usd` across all months in `monthly_summary.csv`.
 
-Exact disclaimer shown in the web UI:
-*"Display only; not a live exchange quote, bank transaction, or promise to convert or transfer. All internal calculations remain USD."* — together with the full Week 4 `DISCLAIMER` string above.
+Canonical disclaimer (identical in the web UI and workbook, defined once in
+`payday.display.DISCLAIMER`):
+*"Display-only conversion using monthly-average ECB reference rates. This is not a live exchange quote, a bank transaction, or a promise to convert or transfer money. All internal calculations remain in USD."*

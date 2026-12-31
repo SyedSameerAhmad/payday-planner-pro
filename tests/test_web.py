@@ -18,10 +18,12 @@ from payday.workspace import ROOT, resolve_workspace
 from web.app import create_app
 
 DEMO = resolve_workspace("demo")
-SHORT_DISCLAIMER = (
-    "Display only; not a live exchange quote, bank transaction, or promise to "
-    "convert or transfer. All internal calculations remain USD."
+CANONICAL_DISCLAIMER = (
+    "Display-only conversion using monthly-average ECB reference rates. "
+    "This is not a live exchange quote, a bank transaction, or a promise to "
+    "convert or transfer money. All internal calculations remain in USD."
 )
+NON_CANONICAL_PHRASE = "Display only; not a live exchange quote"
 CATEGORIES = [
     "Rent",
     "Food",
@@ -45,7 +47,8 @@ def test_home_lists_available_workspaces(client: TestClient) -> None:
         assert f"/customer/{customer_id}" in response.text
     assert "Create a customer workspace" in response.text
     assert "Last updated" in response.text
-    assert SHORT_DISCLAIMER in response.text
+    assert CANONICAL_DISCLAIMER in response.text
+    assert NON_CANONICAL_PHRASE not in response.text
     assert DISCLAIMER in response.text
     assert "/static/style.css" in response.text
 
@@ -68,8 +71,9 @@ def test_customer_page_shows_only_that_customers_data(client: TestClient) -> Non
     assert "Limit (GBP)" in demo.text
     assert "Actual (GBP)" in demo.text
     assert "Remaining (GBP)" in demo.text
-    assert SHORT_DISCLAIMER in demo.text
-    assert DISCLAIMER in demo.text
+    assert CANONICAL_DISCLAIMER == DISCLAIMER
+    assert CANONICAL_DISCLAIMER in demo.text
+    assert NON_CANONICAL_PHRASE not in demo.text
     assert "Alice Smith" not in demo.text
     assert "Carol Brown" not in demo.text
     assert "C001" not in demo.text  # alice/bob user id, never in demo
@@ -116,7 +120,8 @@ def test_dashboard_sections_and_accessibility(client: TestClient) -> None:
     assert 'aria-label="Month navigation"' in text
     assert 'class="sr-only"' in text
     assert 'role="note"' in text
-    assert SHORT_DISCLAIMER in text
+    assert CANONICAL_DISCLAIMER in text
+    assert text.count(CANONICAL_DISCLAIMER) == 2  # banner + footer, identical wording
 
 
 def test_display_amounts_match_ecb_rate(client: TestClient) -> None:
@@ -172,7 +177,7 @@ def test_invalid_customer_currency_and_filters(client: TestClient) -> None:
     assert missing.status_code == 404
     assert "was not found" in missing.text
     assert "Back to workspaces" in missing.text
-    assert SHORT_DISCLAIMER in missing.text
+    assert CANONICAL_DISCLAIMER in missing.text
 
     traversal = client.get("/customer/../etc")
     assert traversal.status_code == 404
@@ -180,7 +185,7 @@ def test_invalid_customer_currency_and_filters(client: TestClient) -> None:
     bad_currency = client.get("/customer/demo?currency=JPY")
     assert bad_currency.status_code == 400
     assert "Supported display currencies" in bad_currency.text
-    assert SHORT_DISCLAIMER in bad_currency.text
+    assert CANONICAL_DISCLAIMER in bad_currency.text
 
     assert client.get("/customer/demo?status=bogus").status_code == 400
     assert client.get("/customer/demo?severity=bogus").status_code == 400
@@ -204,6 +209,7 @@ def test_download_matches_committed_workbook(client: TestClient, currency: str) 
         str(cell.value) for row in workbook["About"].iter_rows() for cell in row if cell.value
     )
     assert DISCLAIMER in about
+    assert CANONICAL_DISCLAIMER in about
     workbook.close()
 
 
@@ -276,7 +282,8 @@ def test_create_workspace_route_isolated(isolated_repo: Path) -> None:
     assert "Carol Brown" in dashboard.text
     assert "Alice Smith" not in dashboard.text
     assert "Workspace created" in dashboard.text
-    assert SHORT_DISCLAIMER in dashboard.text
+    assert CANONICAL_DISCLAIMER in dashboard.text
+    assert NON_CANONICAL_PHRASE not in dashboard.text
 
     home = app_client.get("/")
     assert "/customer/carol" in home.text

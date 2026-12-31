@@ -15,7 +15,7 @@ from .routes import WEB_DIR, router, templates
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Payday Planner Pro", version="0.5.0")
+    app = FastAPI(title="Payday Planner Pro", version="0.5.1")
     app.mount("/static", StaticFiles(directory=str(WEB_DIR / "static")), name="static")
     app.include_router(router)
 
