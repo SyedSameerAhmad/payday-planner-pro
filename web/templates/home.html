@@ -1,28 +1,107 @@
 {% extends "base.html" %}
-{% block title %}Payday Planner Pro — Customers{% endblock %}
+{% block title %}Workspaces — Payday Planner Pro{% endblock %}
 {% block content %}
-<section class="hero">
-  <h1>Your budget, clearly explained</h1>
-  <p>Choose a customer workspace to view budgets, alerts, and monthly summaries. Each workspace is isolated and keeps all internal calculations in USD, with optional display-only currency views.</p>
-</section>
-
-<section class="section">
-  <h2>Customer workspaces</h2>
-  <div class="grid">
-    {% for customer in customers %}
-    <a class="card card-link" href="/customer/{{ customer.id }}">
-      <span class="card-label">Customer</span>
-      <strong>{{ customer.id }}</strong>
-      <span class="meta">Display currency: {{ customer.display_currency }}</span>
-      {% if customer.is_demo %}<span class="pill">demo data</span>{% endif %}
-    </a>
-    {% endfor %}
+<section class="hero hero-split">
+  <div>
+    <p class="eyebrow">Personal finance dashboard</p>
+    <h1>Choose a customer workspace</h1>
+    <p class="hero-copy">Each workspace is isolated and shows only that customer's budgets, alerts, and monthly summary. All calculations stay in USD; display currency is presentation-only.</p>
+  </div>
+  <div class="hero-aside">
+    <div class="mini-stat">
+      <span class="mini-stat-label">Available workspaces</span>
+      <strong>{{ customers|length }}</strong>
+    </div>
   </div>
 </section>
 
-<section class="section note">
-  <h3>About display currencies</h3>
-  <p>Choose USD, GBP, EUR, CAD or AUD on any dashboard. Display amounts use the saved ECB monthly-average reference rates and are for viewing only.</p>
-  <p class="disclaimer">{{ disclaimer }}</p>
+{% if error %}
+<div class="notice notice-error" role="alert">
+  <strong>Could not create workspace.</strong> {{ error }}
+</div>
+{% endif %}
+{% if created %}
+<div class="notice notice-success" role="status">
+  Workspace <strong>{{ created }}</strong> was created and is ready.
+</div>
+{% endif %}
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>Customer workspaces</h2>
+      <p class="section-sub">Open a workspace to view its dashboard. Demo data is clearly labelled.</p>
+    </div>
+  </div>
+
+  {% if customers %}
+  <div class="workspace-grid">
+    {% for customer in customers %}
+    <a class="workspace-card" href="/customer/{{ customer.id }}">
+      <div class="workspace-card-top">
+        <span class="workspace-id">{{ customer.id }}</span>
+        {% if customer.is_demo %}<span class="pill pill-demo">demo data</span>{% else %}<span class="pill pill-neutral">customer</span>{% endif %}
+      </div>
+      <div class="workspace-meta">
+        <span><span class="meta-label">Display currency</span> {{ customer.display_currency }}</span>
+        <span><span class="meta-label">Users</span> {{ customer.user_count }}</span>
+        <span><span class="meta-label">Months</span> {{ customer.months }}</span>
+      </div>
+      <div class="workspace-footer">
+        <span class="meta-small">Last updated {{ customer.last_updated }}</span>
+        <span class="card-cta">Open dashboard &rarr;</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h3>No workspaces yet</h3>
+    <p>Create a customer workspace below, or generate the demo workspace with <code>make data</code>.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>Create a customer workspace</h2>
+      <p class="section-sub">Creates an isolated folder with its own records, budget config, and reports. Calculations remain in USD; the display currency only affects presentation.</p>
+    </div>
+  </div>
+
+  <form class="create-form" method="post" action="/workspaces/create">
+    <label>Workspace ID
+      <input name="customer_id" required pattern="[A-Za-z0-9_-]+" placeholder="e.g. carol" aria-describedby="id-help">
+      <small id="id-help" class="help">Letters, digits, <code>-</code> and <code>_</code> only.</small>
+    </label>
+    <label>Customer name
+      <input name="name" required placeholder="Carol Brown">
+    </label>
+    <label>City
+      <input name="city" required placeholder="Sydney">
+    </label>
+    <label>Country
+      <input name="country" required placeholder="Australia">
+    </label>
+    <label>Local currency
+      <select name="currency">
+        {% for code in currencies %}<option value="{{ code }}">{{ code }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Monthly income (USD)
+      <input name="income_usd" type="number" min="1" step="0.01" required placeholder="5000">
+      <small class="help">Used to generate the sample budget. Internal value stays USD.</small>
+    </label>
+    <label>Display currency
+      <select name="display_currency">
+        {% for code in currencies %}<option value="{{ code }}">{{ code }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Create workspace</button>
+      <p class="help">No live FX quotes. Display uses saved ECB monthly-average rates.</p>
+    </div>
+  </form>
 </section>
 {% endblock %}

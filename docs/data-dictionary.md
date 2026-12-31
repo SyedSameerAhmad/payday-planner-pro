@@ -328,3 +328,29 @@ from `fx_rates.csv` (ECB monthly mean of daily reference rates) and defaults to
 the latest month in that table. This is **display only** — not a live exchange
 quote, not a bank transaction, and not a promise to convert or transfer money.
 All internal calculations remain in USD.
+
+---
+
+## Web application (`web/`) — presentation layer only
+
+The Week 5 browser app reads the same CSVs from one isolated workspace and
+renders display-only views. It creates no financial records and duplicates no
+budgeting formulas; all aggregation is over USD columns before multiplying by
+`units_per_usd` for presentation.
+
+| Component | Responsibility |
+|---|---|
+| `web/app.py` | FastAPI app factory, `/static` mount, friendly 400/404 HTML pages |
+| `web/routes.py` | Routes (`/`, `/workspaces/create`, `/customer/<id>`, `/customer/<id>/download`), currency/filter/month validation |
+| `web/services.py` | Dashboard view models (overview, budget health, category breakdown, monthly comparison), last-updated timestamp, isolated workspace creation via `payday.workspace` + existing `scripts/` pipeline |
+| `web/templates/` | Server-rendered Jinja2 pages (`base`, `home`, `customer`, `error`) |
+| `web/static/style.css` | Responsive cream/beige + sage-green theme |
+
+Dashboard view models derive from the CSVs as follows (USD sums, then display conversion):
+- **Financial overview** — `income_usd`, `spend_usd`, `savings_usd` from `monthly_summary.csv` for the selected month (or all months); `remaining_usd = income − spend − savings`.
+- **Budget health** — counts and percentages of `budget_status.csv` rows with status `under`, `near`, `over`.
+- **Category breakdown** — per-category sum of `actual_usd` vs `monthly_limit_usd` across the selected status rows, with utilization percentage and status (`over` > `near` > `under` priority).
+- **Monthly comparison** — per-month sums of `income_usd`, `spend_usd`, `savings_usd` across all months in `monthly_summary.csv`.
+
+Exact disclaimer shown in the web UI:
+*"Display only; not a live exchange quote, bank transaction, or promise to convert or transfer. All internal calculations remain USD."* — together with the full Week 4 `DISCLAIMER` string above.

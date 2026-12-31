@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ status_code }} — Payday Planner Pro{% endblock %}
+{% block content %}
+<section class="hero error-hero">
+  <p class="eyebrow">Something needs attention</p>
+  <h1>{{ title }}</h1>
+  <p class="hero-copy">{{ message }}</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="/">Back to workspaces</a>
+  </div>
+</section>
+{% endblock %}

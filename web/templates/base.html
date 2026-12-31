@@ -4,20 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Payday Planner Pro{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">Payday Planner Pro</a>
-    <span class="tagline">Personal budget clarity</span>
-  </header>
+  <div class="page-bg">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="Payday Planner Pro home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Payday Planner Pro</span>
+        </a>
+        <nav class="topnav" aria-label="Primary">
+          <a class="topnav-link" href="/">Workspaces</a>
+          <span class="topnav-note">Week 5 read-only MVP</span>
+        </nav>
+      </div>
+    </header>
 
-  <main class="container">
-    {% block content %}{% endblock %}
-  </main>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
 
-  <footer class="footer">
-    <p class="disclaimer">{{ disclaimer }}</p>
-  </footer>
+    <footer class="footer">
+      <p class="disclaimer footer-disclaimer" role="note"><strong>{{ short_disclaimer }}</strong> {{ disclaimer }}</p>
+      <p class="footer-meta">USD is the internal source of truth. Display currency is for presentation only.</p>
+    </footer>
+  </div>
 </body>
 </html>
